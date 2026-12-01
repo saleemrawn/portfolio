@@ -56,11 +56,11 @@
     }
   },
   "basics": {
-    "name": "Alex Morgan",
-    "label": "Designer & Developer",
+    "name": "Saleem Rawn",
+    "label": "Software Developer",
     "image": "/demo/avatar.svg",
-    "email": "hello@example.com",
-    "url": "https://mirahikari.github.io/astro-constructivist/",
+    "email": "hello@saleemrawn.com",
+    "url": "https://github.com/saleemrawn",
     "summary": "An independent designer and developer exploring the space between clear systems and expressive interfaces. This fictional profile demonstrates the Constructa theme; every word, image, link and section is configurable in one JSON file.",
     "theme": "red",
     "location": {
@@ -73,20 +73,8 @@
       {
         "network": "GitHub",
         "icon": "mdi:github",
-        "username": "MiraHikari",
-        "url": "https://github.com/MiraHikari/astro-constructivist"
-      },
-      {
-        "network": "Astro",
-        "icon": "simple-icons:astro",
-        "username": "Astro",
-        "url": "https://astro.build"
-      },
-      {
-        "network": "Source",
-        "icon": "mdi:code-tags",
-        "username": "Constructa",
-        "url": "https://github.com/MiraHikari/astro-constructivist#readme"
+        "username": "saleemrawn",
+        "url": "https://github.com/saleemrawn"
       }
     ],
     "about": {
@@ -157,10 +145,10 @@
   },
   "hero": {
     "nameLines": [
-      "Alex",
-      "Morgan"
+      "Saleem",
+      "Rawn"
     ],
-    "role": "Independent designer & developer",
+    "role": "Software Developer",
     "description": "Thoughtful interfaces. Useful systems. A little unexpected.",
     "location": "London, UK",
     "availability": "Available for work",
