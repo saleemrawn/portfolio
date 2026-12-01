@@ -34,7 +34,7 @@
       "posterStudio": true,
       "print": true,
       "themeSwitch": true,
-      "marquee": true,
+      "marquee": false,
       "sectionTransitions": false
     },
     "footer": {
