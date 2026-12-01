@@ -19,10 +19,6 @@ const work: typeof cv.work = [
   })),
 ]
 const currentCount = work.filter(item => !item.endDate).length
-const meta = [
-  `${String(work.length).padStart(2, '0')} ${text('experience.roles')}`,
-  `${String(currentCount).padStart(2, '0')} ${text('common.current')}`,
-].join(' · ')
 const years = work.flatMap(item => [
 getYear(item.startDate),
 getYear(item.endDate),
@@ -31,7 +27,7 @@ const lastYear = currentCount > 0
 ? text('common.present')
 : years.at(-1)
 ---
-<Section id="experience" meta={meta}>
+<Section id="experience">
   <div class="work-intro" data-scroll>
     <p class="kicker">{text('experience.intro')}</p>
     <p class="work-intro__statement">

@@ -55,14 +55,6 @@
     line-height: 1 !important;
   }
 
-  .plate-head__meta {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    gap: 0 3mm !important;
-    text-align: left !important;
-    color: #444 !important;
-    font-size: 6.5pt !important;
-  }
 
   .plate-head .kicker {
     font-size: 6pt !important;

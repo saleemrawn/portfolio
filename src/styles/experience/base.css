@@ -284,11 +284,6 @@ html[data-active-section="projects"] .scene-hud {
   display: none;
 }
 
-.plate-head__meta {
-  padding-bottom: 0.2rem;
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
-}
 
 .plate__end {
   display: flex;

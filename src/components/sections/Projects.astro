@@ -7,10 +7,8 @@ import { cv } from '@/data/cv'
 import { text } from '@/data/site'
 
 const projects = cv.projects
-const liveCount = projects.filter(project => project.isActive !== false).length
-const meta = `${String(projects.length).padStart(2, '0')} ${text('projects.cases')} · ${String(liveCount).padStart(2, '0')} ${text('common.live')}`
 ---
-<Section id="projects" meta={meta} className="projects-section">
+<Section id="projects" className="projects-section">
   <div class="project-index" data-scroll>
     <div class="project-index__head">
       <span class="kicker">{text('projects.index')}</span>

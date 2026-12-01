@@ -15,12 +15,9 @@ location?.postalCode,
 location?.countryCode,
 ].filter(Boolean)),
 ].join(', ')
-const meta = profiles.length > 0
-  ? `${String(profiles.length).padStart(2, '0')} ${text('contact.profiles')} · ${text('contact.direct')}`
-  : text('contact.direct')
 const year = new Date().getFullYear()
 ---
-<Section id="contact" meta={meta}>
+<Section id="contact">
   <div class="contact">
     <div class="contact__main">
       <div class="contact__statement-wrap" data-scroll>

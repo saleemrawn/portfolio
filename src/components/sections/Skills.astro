@@ -7,9 +7,8 @@ import { groupSkillsByCategory } from '@/utils/skills'
 
 const groups = groupSkillsByCategory(cv.skills.map(skill => ({ ...skill, category: skill.category?.trim() || text('skills.other') })))
 const total = cv.skills.length
-const meta = `${String(total).padStart(2, '0')} ${text('skills.skills')} · ${String(groups.length).padStart(2, '0')} ${text('skills.groups')}`
 ---
-<Section id="skills" meta={meta}>
+<Section id="skills">
   <div class="skills__intro" data-scroll>
     <p class="kicker">{text('skills.intro')}</p>
     <p class="skills__statement display">

@@ -25,14 +25,6 @@
     font-size: clamp(2.2rem, 11.5vw, 3.6rem);
   }
 
-  .plate-head__meta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.3rem 0.8rem;
-    margin-top: 0.65rem;
-    text-align: left;
-  }
 }
 
 @media print {
@@ -129,9 +121,6 @@
     font-size: 18pt;
   }
 
-  .plate-head__meta {
-    color: #444;
-  }
 
   .motion-ready [data-scroll],
   .motion-ready [data-reveal],

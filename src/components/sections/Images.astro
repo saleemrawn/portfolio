@@ -8,11 +8,8 @@ import { text } from '@/data/site'
 
 const gallery = cv.images
 const frames = gallery?.list ?? []
-const meta = `${String(frames.length).padStart(2, '0')} ${text('gallery.frames')}${frames.length
-? ` · ${text('cursor.drag')}`
-: ''}`
 ---
-<Section id="gallery" meta={meta}>
+<Section id="gallery">
   {frames.length > 0
 ? (
     <div class="gallery" data-strip data-gallery>

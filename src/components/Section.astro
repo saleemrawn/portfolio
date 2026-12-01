@@ -3,19 +3,16 @@ import { section, text } from '@/data/site'
 
 interface Props {
   id: string
-  meta?: string
   className?: string
 }
 
 const {
   id,
-  meta,
   className,
 } = Astro.props
 const config = section(id)
 const { index, title, label, kicker, tone } = config
 const characters = [...title]
-const metaLines = (config.meta ?? meta)?.split('·').map(part => part.trim()).filter(Boolean) ?? []
 const toneClass = {
   'paper': '',
   'paper-2': 'tone-paper-2',
@@ -56,13 +53,6 @@ const toneClass = {
           </span>
         </h2>
       </div>
-      {
-        metaLines.length > 0 && (
-          <div class="plate-head__meta">
-            {metaLines.map(line => <span>{line}</span>)}
-          </div>
-        )
-      }
     </div>
   </header>
   <div class="plate-body shell">

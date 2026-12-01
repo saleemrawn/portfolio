@@ -5,10 +5,6 @@ import { text } from '@/data/site'
 import { formatDateRange, getYear } from '@/utils/date'
 
 const { education, certificates } = cv
-const meta = [
-  `${String(education.length).padStart(2, '0')} ${text('education.schools')}`,
-  `${String(certificates.length).padStart(2, '0')} ${text('education.certificates')}`,
-].join(' · ')
 const firstYear = [...education]
   .map(item => getYear(item.startDate))
   .filter((year): year is string => Boolean(year))
@@ -17,7 +13,7 @@ const lastYear = education.some(item => !item.endDate)
   ? text('common.present')
   : education.map(item => getYear(item.endDate)).filter(Boolean).sort().at(-1)
 ---
-<Section id="education" meta={meta}>
+<Section id="education">
   <div class="education">
     <div class="education__main">
       <header class="education__head" data-scroll>

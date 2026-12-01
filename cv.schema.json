@@ -424,9 +424,6 @@
             "default": "",
             "type": "string"
           },
-          "meta": {
-            "type": "string"
-          },
           "enabled": {
             "default": true,
             "type": "boolean"
@@ -1094,13 +1091,6 @@
             "Contact details"
           ]
         },
-        "contact.direct": {
-          "type": "string",
-          "description": "Interface copy: contact.direct. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Direct"
-          ]
-        },
         "contact.elsewhere": {
           "type": "string",
           "description": "Interface copy: contact.elsewhere. Keep any {placeholder} tokens intact.",
@@ -1134,13 +1124,6 @@
           "description": "Interface copy: contact.poster. Keep any {placeholder} tokens intact.",
           "examples": [
             "Make your own poster"
-          ]
-        },
-        "contact.profiles": {
-          "type": "string",
-          "description": "Interface copy: contact.profiles. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Profiles"
           ]
         },
         "contact.seal": {
@@ -1255,13 +1238,6 @@
             "Certificate"
           ]
         },
-        "education.certificates": {
-          "type": "string",
-          "description": "Interface copy: education.certificates. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Certificates"
-          ]
-        },
         "education.certification": {
           "type": "string",
           "description": "Interface copy: education.certification. Keep any {placeholder} tokens intact.",
@@ -1316,13 +1292,6 @@
           "description": "Interface copy: education.records. Keep any {placeholder} tokens intact.",
           "examples": [
             "Records"
-          ]
-        },
-        "education.schools": {
-          "type": "string",
-          "description": "Interface copy: education.schools. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Schools"
           ]
         },
         "education.score": {
@@ -1386,13 +1355,6 @@
           "description": "Interface copy: experience.responsibilities. Keep any {placeholder} tokens intact.",
           "examples": [
             "Responsibilities"
-          ]
-        },
-        "experience.roles": {
-          "type": "string",
-          "description": "Interface copy: experience.roles. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Roles"
           ]
         },
         "experience.stackLabel": {
@@ -1519,13 +1481,6 @@
           "description": "Interface copy: gallery.enlarge. Keep any {placeholder} tokens intact.",
           "examples": [
             "Enlarge"
-          ]
-        },
-        "gallery.frames": {
-          "type": "string",
-          "description": "Interface copy: gallery.frames. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Frames"
           ]
         },
         "gallery.intro": {
@@ -2081,13 +2036,6 @@
             "Design with intent. Build for people."
           ]
         },
-        "projects.cases": {
-          "type": "string",
-          "description": "Interface copy: projects.cases. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Cases"
-          ]
-        },
         "projects.explore": {
           "type": "string",
           "description": "Interface copy: projects.explore. Keep any {placeholder} tokens intact.",
@@ -2277,13 +2225,6 @@
             "The board is the raw material. The case files are the evidence."
           ]
         },
-        "skills.groups": {
-          "type": "string",
-          "description": "Interface copy: skills.groups. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Groups"
-          ]
-        },
         "skills.intermediate": {
           "type": "string",
           "description": "Interface copy: skills.intermediate. Keep any {placeholder} tokens intact.",
@@ -2317,13 +2258,6 @@
           "description": "Interface copy: skills.other. Keep any {placeholder} tokens intact.",
           "examples": [
             "Other"
-          ]
-        },
-        "skills.skills": {
-          "type": "string",
-          "description": "Interface copy: skills.skills. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Skills"
           ]
         },
         "skills.statement": {

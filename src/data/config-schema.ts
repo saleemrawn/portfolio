@@ -152,7 +152,6 @@ export const sectionsSchema = z.array(z.object({
   title: z.string().min(1),
   kicker: z.string().default(''),
   tagline: z.string().default(''),
-  meta: z.string().optional(),
   enabled: z.boolean().default(true),
   nav: z.boolean().default(false),
   tone: toneSchema.default('paper'),
