@@ -71,7 +71,7 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
       stagger: 0.035,
       ease: 'power4.out',
     })
-    gsap.fromTo(hero.querySelectorAll('.hero__bottom, .hero__foot'), { opacity: 0, y: 15 }, {
+    gsap.fromTo(hero.querySelectorAll('.hero__foot'), { opacity: 0, y: 15 }, {
       opacity: 1,
       y: 0,
       duration: 0.8,

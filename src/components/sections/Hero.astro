@@ -1,11 +1,10 @@
 ---
 import Arrow from '@/components/ui/Arrow.astro'
-import Icon from '@/components/ui/Icon.astro'
 import { cv } from '@/data/cv'
-import { allSections, section, site, text } from '@/data/site'
+import { allSections, section, text } from '@/data/site'
 import { seededRandom } from '@/utils/seed'
 
-const { name, profiles } = cv.basics
+const { name } = cv.basics
 const hero = cv.hero
 const settings = section('top')
 const lines = hero.nameLines.length
@@ -54,13 +53,6 @@ const next = allSections[allSections.findIndex(item => item.id === 'top') + 1]
           ))}
         </h1>
         {hero.typography.mixed && hero.typography.shuffle && <button class="hero__remix" type="button" data-type-remix><span class="hero__remix-mark" aria-hidden="true">↔</span>{text('hero.reroll')}</button>}
-      </div>
-    </div>
-    <div class="hero__bottom shell">
-      {hero.metrics.length > 0 && <dl class="hero__metrics">{hero.metrics.map(metric => <div class="hero__metric"><dd class="hero__metric-value display">{metric.value}</dd><dt class="hero__metric-label">{metric.label}</dt></div>)}</dl>}
-      <div class="hero__utility">
-        <ul class="hero__profiles" aria-label={text('site.profiles')}>{profiles.map(profile => <li><a href={profile.url} target="_blank" rel="noopener noreferrer" aria-label={`${profile.network}: ${profile.username}`}><Icon name={profile.icon} width={14} height={14} aria-hidden="true" /><span>{profile.network}</span></a></li>)}</ul>
-        {site.features.print && <button class="hero__print mono" type="button" data-print>{text('site.print')} <Arrow size={13} /></button>}
       </div>
     </div>
     <div class="hero__foot shell">
