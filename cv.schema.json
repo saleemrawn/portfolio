@@ -1098,13 +1098,6 @@
             "Elsewhere / Profiles"
           ]
         },
-        "contact.end": {
-          "type": "string",
-          "description": "Interface copy: contact.end. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "End of dossier"
-          ]
-        },
         "contact.intro": {
           "type": "string",
           "description": "Interface copy: contact.intro. Keep any {placeholder} tokens intact.",
@@ -1117,13 +1110,6 @@
           "description": "Interface copy: contact.note. Keep any {placeholder} tokens intact.",
           "examples": [
             "For collaborations, product work, or a good conversation. The inbox is the fastest route."
-          ]
-        },
-        "contact.poster": {
-          "type": "string",
-          "description": "Interface copy: contact.poster. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Make your own poster"
           ]
         },
         "contact.selected": {
@@ -1350,20 +1336,6 @@
             "{name} tech stack"
           ]
         },
-        "footer.build": {
-          "type": "string",
-          "description": "Interface copy: footer.build. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Build: Astro, GSAP, Lenis, TypeScript."
-          ]
-        },
-        "footer.colophon": {
-          "type": "string",
-          "description": "Interface copy: footer.colophon. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Colophon"
-          ]
-        },
         "footer.contact": {
           "type": "string",
           "description": "Interface copy: footer.contact. Keep any {placeholder} tokens intact.",
@@ -1378,13 +1350,6 @@
             "Elsewhere"
           ]
         },
-        "footer.grid": {
-          "type": "string",
-          "description": "Interface copy: footer.grid. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Grid: twelve columns, considered type, one signal."
-          ]
-        },
         "footer.index": {
           "type": "string",
           "description": "Interface copy: footer.index. Keep any {placeholder} tokens intact.",
@@ -1397,13 +1362,6 @@
           "description": "Interface copy: footer.rights. Keep any {placeholder} tokens intact.",
           "examples": [
             "All rights reserved"
-          ]
-        },
-        "footer.type": {
-          "type": "string",
-          "description": "Interface copy: footer.type. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Type: Anton, Space Grotesk, Instrument Serif, JetBrains Mono."
           ]
         },
         "gallery.board": {

@@ -140,8 +140,6 @@ export const componentCopy: Record<string, string> = {
   'contact.statusNote': 'Thoughtful projects and good collaborators are always welcome.',
   'contact.elsewhere': 'Elsewhere / Profiles',
   'contact.channels': 'channels',
-  'contact.end': 'End of dossier',
-  'contact.poster': 'Make your own poster',
   'index.closeLabel': 'Close the section index',
   'index.find': 'Find',
   'index.placeholder': 'Search sections, cases, skills, links\u2026',

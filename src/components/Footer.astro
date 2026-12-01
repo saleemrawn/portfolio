@@ -35,16 +35,6 @@ const locationText = [location?.address, location?.region].filter(Boolean).join(
       </div>
 
       <div class="footer__block">
-        <h2 class="meta">{text('footer.colophon')}</h2>
-        <p class="footer__muted">
-          {text('footer.type')}<br />
-          {text('footer.build')}<br />
-          {text('footer.grid')}
-        </p>
-        <p class="footer__muted footer__tagline">{text('site.tagline')}</p>
-      </div>
-
-      <div class="footer__block">
         <h2 class="meta">{text('footer.index')}</h2>
         <ul class="footer__links footer__links--index">
           {sectionLinks.map(link => (
@@ -58,10 +48,6 @@ const locationText = [location?.address, location?.region].filter(Boolean).join(
         </ul>
       </div>
     </div>
-
-    <svg class="footer__watermark" viewBox="0 0 1200 190" aria-hidden="true" focusable="false" role="presentation">
-      <text x="0" y="160" textLength="1200" lengthAdjust="spacingAndGlyphs">{name.toUpperCase()}</text>
-    </svg>
 
     <div class="footer__legal">
       <p class="mono">© {site.footer.copyrightStart}{site.footer.copyrightStart !== year

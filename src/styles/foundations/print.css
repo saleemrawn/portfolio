@@ -232,8 +232,7 @@
     height: 22mm;
   }
 
-  .marquee,
-  .footer__watermark {
+  .marquee {
     display: none !important;
   }
 

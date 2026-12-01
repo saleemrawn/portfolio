@@ -6,10 +6,6 @@
   display: none;
 }
 
-.footer__watermark {
-  margin-block: 3rem 2rem;
-}
-
 .marquee {
   border-block-width: 1px;
 }

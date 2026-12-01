@@ -233,18 +233,6 @@
         transform: translate(0.2rem, -0.2rem);
       }
 
-      .contact__foot {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        margin-top: 1.2rem;
-        padding-top: 1rem;
-        border-top: 2px solid var(--fg);
-        color: var(--fg-2);
-      }
-
       @media (max-width: 63.99rem) {
         .contact {
           grid-template-columns: 1fr;
@@ -290,11 +278,6 @@
 
         .contact__profile-name {
           font-size: clamp(1.4rem, 8vw, 2rem);
-        }
-
-        .contact__foot {
-          flex-direction: column;
-          align-items: flex-start;
         }
       }
   }

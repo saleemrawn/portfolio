@@ -134,6 +134,7 @@ test.describe('section-driven experience', () => {
   })
 
   test('poster studio opens, reprints, downloads SVG and restores focus', async ({ page }) => {
+    test.skip(!cv.site.features.posterStudio, 'Poster studio is disabled in cv.json')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToSection(page, 'contact')
