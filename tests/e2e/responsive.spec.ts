@@ -45,7 +45,6 @@ test.describe('responsive layout', () => {
 
     await expect(page.locator('.topbar__nav')).toBeHidden()
     await expect(page.locator('#hero-title')).toBeInViewport()
-    await expect(page.locator('.hero__explore')).toBeInViewport()
     await expect(page.locator('[data-index-open]')).toBeVisible()
     await expect(page.locator('[data-project-exhibition]')).not.toHaveAttribute('data-project-scroll', 'true')
 

@@ -53,12 +53,8 @@ test.describe('page shell', () => {
       await page.goto('./')
       await expect(page.locator('#hero-title')).toBeVisible()
       await expect(page.locator('#hero-title')).toHaveAccessibleName(cvBasics.name)
-      if (cv.hero.globe.enabled) {
-        await expect(page.locator('.pixel-globe__fallback')).toBeVisible()
-        await expect(page.locator('[data-globe-toggle]')).toBeHidden()
-      }
       await expect(page.locator('#main > [data-scroll-section]')).toHaveCount(SECTION_IDS.length)
-      await page.locator('.hero__explore').click()
+      await page.locator('.topbar__fallback a[href="#projects"]').click()
       await expect(page).toHaveURL(/#projects$/)
       await expect(page.locator('#projects-title')).toBeInViewport()
       await expect(page.locator('[data-project-exhibition]')).not.toHaveAttribute('data-project-scroll', 'true')

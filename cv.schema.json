@@ -296,49 +296,6 @@
           },
           "additionalProperties": false
         },
-        "globe": {
-          "default": {},
-          "type": "object",
-          "properties": {
-            "enabled": {
-              "default": true,
-              "type": "boolean"
-            },
-            "autoRotate": {
-              "default": true,
-              "type": "boolean"
-            },
-            "speed": {
-              "default": 0.12,
-              "type": "number",
-              "minimum": 0,
-              "maximum": 2
-            },
-            "dotSize": {
-              "default": 2.2,
-              "type": "number",
-              "minimum": 1,
-              "maximum": 8
-            },
-            "latitude": {
-              "default": 51.5,
-              "type": "number",
-              "minimum": -90,
-              "maximum": 90
-            },
-            "longitude": {
-              "default": -0.12,
-              "type": "number",
-              "minimum": -180,
-              "maximum": 180
-            },
-            "label": {
-              "default": "Based here. Building everywhere.",
-              "type": "string"
-            }
-          },
-          "additionalProperties": false
-        },
         "marquee": {
           "default": [],
           "type": "array",
@@ -1667,34 +1624,6 @@
           "description": "Interface copy: gallery.viewLabel. Keep any {placeholder} tokens intact.",
           "examples": [
             "Gallery view"
-          ]
-        },
-        "hero.globe": {
-          "type": "string",
-          "description": "Interface copy: hero.globe. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Pixel globe: a rotating view of the world"
-          ]
-        },
-        "hero.globeHint": {
-          "type": "string",
-          "description": "Interface copy: hero.globeHint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Drag to rotate"
-          ]
-        },
-        "hero.pause": {
-          "type": "string",
-          "description": "Interface copy: hero.pause. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Pause globe rotation"
-          ]
-        },
-        "hero.play": {
-          "type": "string",
-          "description": "Interface copy: hero.play. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Resume globe rotation"
           ]
         },
         "hero.reroll": {

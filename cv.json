@@ -193,15 +193,6 @@
       "shuffle": true,
       "seed": 2026
     },
-    "globe": {
-      "enabled": true,
-      "autoRotate": true,
-      "speed": 0.12,
-      "dotSize": 2.2,
-      "latitude": 51.5,
-      "longitude": -0.12,
-      "label": "Based in London. Building everywhere."
-    },
     "marquee": [
       "Design & development",
       "Open source",
@@ -845,10 +836,6 @@
     "footer.grid": "Grid: twelve columns, considered type, one signal.",
     "footer.rights": "Demo content for the Constructa theme",
     "hero.reroll": "Remix the type",
-    "hero.pause": "Pause globe rotation",
-    "hero.play": "Resume globe rotation",
-    "hero.globe": "Pixel globe: a rotating view of the world",
-    "hero.globeHint": "Drag to rotate",
     "common.close": "Close",
     "common.current": "Current",
     "common.completed": "Completed",

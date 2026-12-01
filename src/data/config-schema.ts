@@ -236,14 +236,5 @@ export const heroSchema = z.object({
     shuffle: z.boolean().default(true),
     seed: z.number().int().default(2026),
   }).strict().prefault({}),
-  globe: z.object({
-    enabled: z.boolean().default(true),
-    autoRotate: z.boolean().default(true),
-    speed: z.number().min(0).max(2).default(0.12),
-    dotSize: z.number().min(1).max(8).default(2.2),
-    latitude: z.number().min(-90).max(90).default(51.5),
-    longitude: z.number().min(-180).max(180).default(-0.12),
-    label: z.string().default('Based here. Building everywhere.'),
-  }).strict().prefault({}),
   marquee: z.array(z.string()).default([]),
 }).strict().prefault({})

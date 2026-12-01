@@ -140,10 +140,6 @@ async function ready(page) {
       const style = getComputedStyle(letter)
       return Number(style.opacity) === 1 && (style.transform === 'none' || new DOMMatrixReadOnly(style.transform).isIdentity)
     }))
-    const toggle = page.locator('[data-globe-toggle]')
-    const box = await toggle.boundingBox()
-    if (box && box.y >= 0 && box.y + box.height <= page.viewportSize().height && await toggle.getAttribute('aria-pressed') !== 'true')
-      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   }
   await page.mouse.move(-24, -24)
 }

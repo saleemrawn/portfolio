@@ -46,29 +46,6 @@
   isolation: isolate;
 }
 
-.hero__construction {
-  position: absolute;
-  z-index: 0;
-  width: min(32vw,39svh);
-  right: 11%;
-  top: -2%;
-  color: var(--fg);
-  opacity: 1;
-  rotate: -16deg;
-  pointer-events: none;
-}
-
-.hero__plane {
-  position: absolute;
-  z-index: -1;
-  width: 43%;
-  height: 60%;
-  top: 15%;
-  right: calc(var(--gutter) * -1);
-  background: var(--accent);
-  clip-path: polygon(48% 0,100% 0,100% 100%,0 100%);
-}
-
 .hero__type {
   position: relative;
   z-index: 3;
@@ -155,57 +132,6 @@
 
 .hero__remix:hover {
   color: var(--accent-text);
-}
-
-.hero__side {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-self: end;
-  gap: 1.2rem;
-  padding-bottom: .7rem;
-  min-height: 0;
-}
-
-.hero__annotation {
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: 1.05rem 0 .6rem;
-}
-
-.hero__role {
-  max-width: 24ch;
-  font-size: clamp(1rem,1.5vw,1.4rem);
-  line-height: 1.2;
-  letter-spacing: -.045em;
-  font-weight: 500;
-}
-
-.hero__description {
-  max-width: 30ch;
-  margin-top: .8rem;
-  font-size: .82rem;
-  line-height: 1.65;
-}
-
-.hero__explore {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid currentColor;
-  min-height: 2.8rem;
-  padding-block: .7rem;
-  margin-top: 1rem;
-  font-size: .8rem;
-  font-weight: 500;
-}
-
-.hero__visual {
-  width: min(100%,19svh,12rem);
-  align-self: end;
-  color: var(--fg);
 }
 
 .hero__bottom {
@@ -339,11 +265,6 @@
     font-size: min(calc(43svh / var(--name-lines)),calc(93cqw / var(--name-units)));
   }
 
-  .hero__construction {
-    width: 33%;
-    top: 5%;
-    right: 10%;
-  }
 }
 
 @media (max-width:47.99rem) {
@@ -383,58 +304,8 @@
     margin-left: 2%;
   }
 
-  .hero__construction {
-    width: 28%;
-    top: 3%;
-    right: 0;
-    opacity: .15;
-  }
-
-  .hero__plane {
-    height: 43%;
-    width: 60%;
-    top: auto;
-    bottom: 0;
-  }
-
   .hero__remix {
     margin-top: .7rem;
-  }
-
-  .hero__side {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    align-items: end;
-    gap: 1rem;
-    align-self: auto;
-    padding-bottom: 0;
-  }
-
-  .hero__annotation {
-    order: 2;
-    padding: .85rem 0 .2rem;
-  }
-
-  .hero__visual {
-    order: 1;
-    width: 100%;
-  }
-
-  .hero__role {
-    font-size: 1.03rem;
-  }
-
-  .hero__description {
-    font-size: .8rem;
-    line-height: 1.55;
-    margin-top: .65rem;
-  }
-
-  .hero__explore {
-    gap: .6rem;
-    font-size: .78rem;
-    padding-block: .5rem;
-    margin-top: .65rem;
   }
 
   .hero__bottom {
@@ -486,14 +357,6 @@
 }
 
 @media (max-height:44.99rem) and (min-width:48rem) {
-
-  .hero__construction {
-    width: 29%;
-  }
-
-  .hero__visual {
-    max-width: 10rem;
-  }
 
   .hero__name {
     font-size: min(14rem,calc(93cqw / var(--name-units)));

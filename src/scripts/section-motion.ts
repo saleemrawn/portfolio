@@ -62,8 +62,6 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
   const hero = document.querySelector<HTMLElement>('.hero')
   if (!hero)
     return
-  const visual = hero.querySelector<HTMLElement>('[data-hero-visual], .hero__portrait')
-  const construction = hero.querySelector('[data-hero-construction]')
   if (window.scrollY < 20 && !window.location.hash) {
     gsap.fromTo(hero.querySelectorAll('[data-hero-letter]'), { yPercent: 48, opacity: 0, rotation: 4 }, {
       yPercent: 0,
@@ -73,7 +71,7 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
       stagger: 0.035,
       ease: 'power4.out',
     })
-    gsap.fromTo(hero.querySelectorAll('[data-hero-note], .hero__bottom, .hero__foot'), { opacity: 0, y: 15 }, {
+    gsap.fromTo(hero.querySelectorAll('.hero__bottom, .hero__foot'), { opacity: 0, y: 15 }, {
       opacity: 1,
       y: 0,
       duration: 0.8,
@@ -106,33 +104,7 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
       xPercent: desktop ? 5 : 2,
       ease: 'none',
     }, 0)
-    .to(hero.querySelector('[data-hero-plane]'), {
-      xPercent: desktop
-        ? -10
-        : -3,
-      scaleX: 1.12,
-      ease: 'none',
-    }, 0)
     .to(hero.querySelector('.hero__coordinates'), { y: -10, ease: 'none' }, 0)
-  if (visual) {
-    timeline.to(visual, {
-      y: desktop
-        ? -42
-        : -12,
-      rotation: desktop
-        ? -5
-        : 6,
-      ease: 'none',
-    }, 0)
-  }
-  if (construction) {
-    timeline.to(construction, {
-      yPercent: -12,
-      rotation: 24,
-      scale: 0.84,
-      ease: 'none',
-    }, 0)
-  }
 }
 
 function initAboutTimeline(main: HTMLElement): void {

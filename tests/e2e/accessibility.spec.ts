@@ -63,7 +63,7 @@ test.describe('accessibility', () => {
     test.setTimeout(90_000)
     await page.goto('./')
     await waitForScrollReady(page)
-    await expect(page.locator('.hero__annotation')).toHaveCSS('opacity', '1')
+    await expect(page.locator('.hero__bottom')).toHaveCSS('opacity', '1')
     await expect(page.locator('.hero__foot')).toHaveCSS('opacity', '1')
     await assertNoSevereViolations(page)
 

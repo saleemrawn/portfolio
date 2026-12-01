@@ -50,14 +50,12 @@
 
 .project__footer .btn svg,
 .contact__profile-arrow,
-.arrow-link svg,
-.hero__explore svg {
+.arrow-link svg {
   transition: translate 0.3s var(--ease-expo), rotate 0.3s var(--ease-expo);
 }
 
 .project__footer .btn:hover svg,
-.arrow-link:hover svg,
-.hero__explore:hover svg {
+.arrow-link:hover svg {
   translate: 2px -2px;
 }
 

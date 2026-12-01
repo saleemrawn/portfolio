@@ -1,13 +1,11 @@
 ---
-import ConstructionMark from '@/components/ConstructionMark.astro'
-import PixelGlobe from '@/components/PixelGlobe.astro'
 import Arrow from '@/components/ui/Arrow.astro'
 import Icon from '@/components/ui/Icon.astro'
 import { cv } from '@/data/cv'
-import { allSections, asset, section, site, text } from '@/data/site'
+import { allSections, section, site, text } from '@/data/site'
 import { seededRandom } from '@/utils/seed'
 
-const { name, label, profiles } = cv.basics
+const { name, profiles } = cv.basics
 const hero = cv.hero
 const settings = section('top')
 const lines = hero.nameLines.length
@@ -27,10 +25,6 @@ function letterWidth(letter: string) {
 const nameUnits = Math.max(...lines.map(line => [...line].reduce((total, letter) => total + letterWidth(letter), 0)), 1)
 const random = seededRandom(hero.typography.seed)
 const next = allSections[allSections.findIndex(item => item.id === 'top') + 1]
-const projectTarget = /^#project-(\d+)$/.exec(hero.cta.href)
-const canFollow = !hero.cta.href.startsWith('#') || hero.cta.href === '#main'
-  || allSections.some(item => `#${item.id}` === hero.cta.href)
-  || Boolean(projectTarget && section('projects').enabled && Number(projectTarget[1]) >= 1 && Number(projectTarget[1]) <= cv.projects.length)
 ---
 <section id="top" class="hero" aria-labelledby="hero-title" data-scroll-section data-section-index={settings.index} data-section-label={settings.label}>
   <div class="hero__pin">
@@ -38,9 +32,7 @@ const canFollow = !hero.cta.href.startsWith('#') || hero.cta.href === '#main'
       <span>{hero.location}</span>
       <span class="hero__local"><span class="hero__availability" aria-hidden="true"></span>{hero.availability}</span>
     </div>
-    <div class="hero__layout shell" style={`--name-lines: ${lines.length}; --name-units: ${nameUnits}`} data-hero-has-globe={String(hero.globe.enabled)}>
-      <div class="hero__plane" data-hero-plane aria-hidden="true"></div>
-      <div class="hero__construction" data-hero-construction aria-hidden="true"><ConstructionMark /></div>
+    <div class="hero__layout shell" style={`--name-lines: ${lines.length}; --name-units: ${nameUnits}`}>
       <div class="hero__type">
         <h1 id="hero-title" class="hero__name" aria-label={name} data-type-mix data-type-seed={hero.typography.seed} data-type-mixed={String(hero.typography.mixed)} data-type-shuffle={String(hero.typography.shuffle)}>
           {lines.map((line, lineIndex) => (
@@ -62,14 +54,6 @@ const canFollow = !hero.cta.href.startsWith('#') || hero.cta.href === '#main'
           ))}
         </h1>
         {hero.typography.mixed && hero.typography.shuffle && <button class="hero__remix" type="button" data-type-remix><span class="hero__remix-mark" aria-hidden="true">↔</span>{text('hero.reroll')}</button>}
-      </div>
-      <div class="hero__side">
-        <div class="hero__annotation" data-hero-note>
-          <p class="hero__role">{hero.role || label}</p>
-          <p class="hero__description">{hero.description}</p>
-          {canFollow && <a class="hero__explore" href={asset(hero.cta.href)} data-magnetic><span>{hero.cta.label}</span><Arrow size={27} /></a>}
-        </div>
-        {hero.globe.enabled && <div class="hero__visual" data-hero-visual><PixelGlobe /></div>}
       </div>
     </div>
     <div class="hero__bottom shell">
