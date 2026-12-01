@@ -160,13 +160,6 @@
   background: var(--accent);
 }
 
-.hero__issue {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.2rem;
-  padding-right: 5rem;
-}
-
 :global(html:not(.js)) .hero__remix {
   display: none;
 }
@@ -237,10 +230,6 @@
 
   .hero__remix {
     margin-top: .7rem;
-  }
-
-  .hero__issue {
-    display: none;
   }
 
   .hero__foot {

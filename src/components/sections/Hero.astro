@@ -57,7 +57,6 @@ const next = allSections[allSections.findIndex(item => item.id === 'top') + 1]
     </div>
     <div class="hero__foot shell">
       {next && <a class="hero__scroll mono" href={`#${next.id}`}><span class="hero__scroll-line" aria-hidden="true"></span>{hero.scrollLabel}<Arrow direction="down" size={15} /></a>}
-      <span class="hero__issue">{hero.note}</span>
     </div>
   </div>
 </section>
