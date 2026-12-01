@@ -189,8 +189,8 @@
     "note": "Design with intent. Build for people.",
     "scrollLabel": "Scroll to unfold",
     "typography": {
-      "mixed": true,
-      "shuffle": true,
+      "mixed": false,
+      "shuffle": false,
       "seed": 2026
     },
     "marquee": [
