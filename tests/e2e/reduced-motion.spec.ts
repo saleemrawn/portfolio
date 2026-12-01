@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { isSectionEnabled } from '../helpers/cv'
 import { goToSection, waitForScrollReady } from './scroll-helpers'
 
 test.describe('reduced motion', () => {
@@ -76,6 +77,7 @@ test.describe('reduced motion', () => {
   })
 
   test('gallery strip navigation avoids smooth scrolling with reduced motion', async ({ page }) => {
+    test.skip(!isSectionEnabled('gallery'), 'Gallery section is disabled in configuration')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToSection(page, 'gallery')

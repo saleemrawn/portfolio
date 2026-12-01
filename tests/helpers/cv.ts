@@ -10,3 +10,7 @@ export function uiText(key: string, values: Record<string, string | number> = {}
   const text = cv.ui[key] ?? componentCopy[key] ?? key
   return text.replace(/\{(\w+)\}/g, (placeholder, name: string) => String(values[name] ?? placeholder))
 }
+
+export function isSectionEnabled(id: string): boolean {
+  return cv.sections.some(section => section.id === id && section.enabled)
+}

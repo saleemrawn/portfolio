@@ -270,7 +270,7 @@
       "tagline": "Contact sheet",
       "tone": "paper",
       "nav": false,
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "contact",

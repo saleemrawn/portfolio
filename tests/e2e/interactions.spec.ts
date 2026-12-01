@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { cv, uiText } from '../helpers/cv'
+import { cv, isSectionEnabled, uiText } from '../helpers/cv'
 import { goToSection, waitForScrollReady } from './scroll-helpers'
+
+const enabledSectionIds = cv.sections.filter(section => section.enabled).map(section => section.id)
+const sectionAfterSkills = enabledSectionIds[enabledSectionIds.indexOf('skills') + 1]
 
 test.describe('section interactions', () => {
   test('index dialog opens, navigates and closes', async ({ page }) => {
@@ -73,11 +76,14 @@ test.describe('section interactions', () => {
       category: uiText('skills.allCategories'),
     }))
     await expect(otherGroup).toBeVisible()
-    await goToSection(page, 'gallery')
-    await expect(page.locator('#gallery-title')).toBeInViewport()
+    if (sectionAfterSkills) {
+      await goToSection(page, sectionAfterSkills)
+      await expect(page.locator(`#${sectionAfterSkills}-title`)).toBeInViewport()
+    }
   })
 
   test('gallery strip buttons and keyboard advance the native horizontal scroller', async ({ page }) => {
+    test.skip(!isSectionEnabled('gallery'), 'Gallery section is disabled in configuration')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToSection(page, 'gallery')
@@ -100,6 +106,7 @@ test.describe('section interactions', () => {
   })
 
   test('switching gallery modes changes the accessible lightbox group', async ({ page }) => {
+    test.skip(!isSectionEnabled('gallery'), 'Gallery section is disabled in configuration')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToSection(page, 'gallery')
@@ -117,6 +124,7 @@ test.describe('section interactions', () => {
 
   test('dragging a board print does not open the lightbox and reset restores it', async ({ page, isMobile }) => {
     test.skip(isMobile, 'The board drag uses a fine pointer')
+    test.skip(!isSectionEnabled('gallery'), 'Gallery section is disabled in configuration')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToSection(page, 'gallery')

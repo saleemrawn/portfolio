@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
+import { isSectionEnabled } from '../helpers/cv'
 import { goToProject, goToSection, waitForScrollReady } from './scroll-helpers'
 
 async function assertLightbox(page: Page, group: 'projects' | 'gallery'): Promise<void> {
@@ -39,6 +40,7 @@ test.describe('image lightbox', () => {
   })
 
   test('gallery opens the gallery image and closes on Escape', async ({ page }) => {
+    test.skip(!isSectionEnabled('gallery'), 'Gallery section is disabled in configuration')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToSection(page, 'gallery')
