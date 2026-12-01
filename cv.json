@@ -27,7 +27,7 @@
     "features": {
       "smoothScroll": true,
       "scrollMotion": true,
-      "projectExhibition": true,
+      "projectExhibition": false,
       "cursor": true,
       "blueprint": true,
       "commandPalette": true,
