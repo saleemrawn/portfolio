@@ -42,7 +42,7 @@
       "showAttribution": true
     },
     "loader": {
-      "enabled": true,
+      "enabled": false,
       "minimumDuration": 1800,
       "maxWait": 6000,
       "label": "Constructa",
