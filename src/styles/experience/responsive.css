@@ -55,10 +55,6 @@
     height: 1.6rem;
   }
 
-  .topbar__palette {
-    padding-inline: 0.5rem;
-  }
-
   .topbar__tool--index {
     min-width: 2.3rem;
     padding-inline: 0.5rem;

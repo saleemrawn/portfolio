@@ -112,62 +112,6 @@
   background: var(--fg);
   color: var(--bg);
 }
-.topbar__palette {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding-inline: 0.65rem;
-  border-right: 1px solid var(--line-soft);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.topbar__swatch {
-  width: 0.65rem;
-  height: 0.65rem;
-  background: var(--accent);
-  border: 1px solid var(--fg);
-}
-
-.topbar__select {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.topbar__select select {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 5.25rem;
-  height: 100%;
-  padding: 0 1.1rem 0 0;
-  border: 0;
-  background: transparent;
-  color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.topbar__select::after {
-  content: "▾";
-  position: absolute;
-  right: 0.55rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  font-size: 0.7rem;
-}
-
-.topbar__select select:focus-visible {
-  outline-offset: -3px;
-}
-
 .topbar__theme-icon {
   display: inline-grid;
   place-items: center;
@@ -206,18 +150,6 @@
 
   .topbar__brand {
     font-size: 1.05rem;
-  }
-
-  .topbar__select select {
-    width: 4.25rem;
-  }
-
-  .topbar__swatch {
-    display: none;
-  }
-
-  .topbar__palette {
-    padding-inline: 0.55rem;
   }
 
   .topbar__tool--index .topbar__tool-label {

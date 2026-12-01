@@ -2438,13 +2438,6 @@
             "Ember"
           ]
         },
-        "theme.paletteLabel": {
-          "type": "string",
-          "description": "Interface copy: theme.paletteLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Color palette"
-          ]
-        },
         "theme.pink": {
           "type": "string",
           "description": "Interface copy: theme.pink. Keep any {placeholder} tokens intact.",

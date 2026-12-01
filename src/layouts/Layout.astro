@@ -10,7 +10,7 @@ import SectionRail from '@/components/SectionRail.astro'
 import SiteLoader from '@/components/SiteLoader.astro'
 import Stage from '@/components/Stage.astro'
 import TopBar from '@/components/TopBar.astro'
-import { DARK_STORAGE_KEY, PALETTE_STORAGE_KEY, THEMES } from '@/constants'
+import { DARK_STORAGE_KEY } from '@/constants'
 import { cv } from '@/data/cv'
 import { absoluteUrl, allSections, asset, site, text, uiCopy } from '@/data/site'
 import '@fontsource/anton/latin-400.css'
@@ -122,15 +122,12 @@ const jsonLd = JSON.stringify({
     <script
       is:inline
       define:vars={{
-        defaultTheme: theme,
-        themes: THEMES,
         darkKey: DARK_STORAGE_KEY,
-        paletteKey: PALETTE_STORAGE_KEY,
         loaderEnabled: site.loader.enabled,
         loaderMaxWait: site.loader.maxWait,
       }}
     >
-      // Restore the palette and mode before first paint to avoid a flash.
+      // Restore the color mode before first paint to avoid a flash.
       ;(() => {
         const root = document.documentElement
         root.classList.add('js')
@@ -146,11 +143,6 @@ const jsonLd = JSON.stringify({
         const storedDark = readPreference(darkKey)
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
         root.classList.toggle('dark', storedDark === 'dark' || (storedDark !== 'light' && prefersDark))
-
-        const storedPalette = readPreference(paletteKey)
-        root.dataset.theme = themes.includes(storedPalette)
-          ? storedPalette
-          : (root.dataset.theme || defaultTheme)
 
         if (loaderEnabled && window.matchMedia('screen and (prefers-reduced-motion: no-preference)').matches) {
           root.classList.add('loader-active')

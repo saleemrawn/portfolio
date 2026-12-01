@@ -214,15 +214,17 @@ async function captureTheme(browser, palette, dark) {
     deviceScaleFactor: 2,
     colorScheme: dark ? 'dark' : 'light',
   })
-  await context.addInitScript(({ palette, dark }) => {
-    localStorage.setItem('data-theme', palette)
+  await context.addInitScript(({ dark }) => {
     localStorage.setItem('theme', dark ? 'dark' : 'light')
-  }, { palette, dark })
+  }, { dark })
   const page = await context.newPage()
   page.setDefaultTimeout(15_000)
   page.setDefaultNavigationTimeout(30_000)
   monitorPage(page)
   await visit(page, '')
+  await page.evaluate((value) => {
+    document.documentElement.dataset.theme = value
+  }, palette)
   const theme = await page.evaluate(() => ({
     palette: document.documentElement.dataset.theme,
     dark: document.documentElement.classList.contains('dark'),

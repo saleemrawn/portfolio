@@ -97,14 +97,6 @@ test.describe('floating navigation and cursor', () => {
     await page.mouse.click(theme.x, theme.y)
     await expect(page.locator('html')).toHaveClass(/\bdark\b/)
     await expect(page.locator('#themeSwitch')).toHaveAttribute('aria-pressed', 'true')
-    await expect.poll(() => page.locator('#themeSelect').evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
-    })).toBe(true)
-
-    await pointAt(page, page.locator('#themeSelect'))
-    await expect(page.locator('html')).not.toHaveClass(/\bcursor-enabled\b/)
-    await expect(page.locator('#themeSelect')).not.toHaveCSS('cursor', 'none')
     await assertCursorAboveChrome(page, page.locator('[data-index-open]'))
 
     const index = await pointAt(page, page.locator('[data-index-open]'))

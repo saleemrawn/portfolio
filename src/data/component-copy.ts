@@ -217,7 +217,6 @@ export const componentCopy: Record<string, string> = {
   'lightbox.previousLabel': 'Previous image',
   'lightbox.nextLabel': 'Next image',
   'lightbox.previous': 'Prev',
-  'theme.paletteLabel': 'Color palette',
   'theme.darkLabel': 'Switch to dark mode',
   'theme.lightLabel': 'Switch to light mode',
   'theme.red': 'Signal',
