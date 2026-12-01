@@ -35,7 +35,7 @@
       "print": true,
       "themeSwitch": true,
       "marquee": true,
-      "sectionTransitions": true
+      "sectionTransitions": false
     },
     "footer": {
       "copyrightStart": 2026,
