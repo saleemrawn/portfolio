@@ -7,11 +7,12 @@ import { cv } from '@/data/cv'
 import { text } from '@/data/site'
 
 const projects = cv.projects
+const indexLabel = text('projects.index')
 ---
 <Section id="projects" className="projects-section">
   <div class="project-index" data-scroll>
     <div class="project-index__head">
-      <span class="kicker">{text('projects.index')}</span>
+      {indexLabel && <span class="kicker">{indexLabel}</span>}
       <span class="mono">{text('projects.select')} ↓</span>
     </div>
     <ol class="project-index__list">

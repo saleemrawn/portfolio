@@ -5,11 +5,12 @@ import { text } from '@/data/site'
 
 const { about, summary } = cv.basics
 const personalInfo = about?.personalInfo ?? []
+const intro = text('about.intro')
 ---
 <Section id="about">
   <div class="about__top">
     <div class="about__intro" data-scroll>
-      <p class="kicker">{text('about.intro')}</p>
+      {intro && <p class="kicker">{intro}</p>}
       <p class="about__manifesto" data-ink-text>
         {text('about.manifestoFirst').split(/\s+/).map(word => <><span data-ink-word>{word}</span>{' '}</>)}<br />
         <em>{text('about.manifestoMiddle').split(/\s+/).map(word => <><span data-ink-word>{word}</span>{' '}</>)}</em><br />
