@@ -941,7 +941,7 @@
     "gallery.stripStatus": "Strip view. Scroll horizontally to browse every image.",
     "gallery.printLabel": "Move print {number}: {caption}",
     "gallery.printMoved": "Print {number} moved.",
-    "contact.intro": "Good things start with a conversation",
+    "contact.intro": "",
     "contact.statementFirst": "Say",
     "contact.statementMiddle": "Hello.",
     "contact.statementLast": "",

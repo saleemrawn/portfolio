@@ -16,6 +16,7 @@ location?.countryCode,
 ].filter(Boolean)),
 ].join(', ')
 const year = new Date().getFullYear()
+const intro = text('contact.intro')
 const note = text('contact.note')
 const statusNote = text('contact.statusNote')
 ---
@@ -23,7 +24,7 @@ const statusNote = text('contact.statusNote')
   <div class="contact">
     <div class="contact__main">
       <div class="contact__statement-wrap" data-scroll>
-        <p class="kicker">{text('contact.intro')}</p>
+        {intro && <p class="kicker">{intro}</p>}
         <p class="contact__statement display">
           <span data-contact-line>{text('contact.statementFirst')}</span>
           <span class="contact__outline" data-contact-line>{text('contact.statementMiddle')}</span>
