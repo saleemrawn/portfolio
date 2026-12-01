@@ -276,9 +276,4 @@
     writing-mode: vertical-rl;
     text-orientation: mixed;
   }
-
-  .no-print {
-    /* Kept as a hook for print-only overrides and tests. */
-    display: revert;
-  }
 }

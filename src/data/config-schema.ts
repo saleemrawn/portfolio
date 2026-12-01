@@ -204,7 +204,6 @@ export const siteSchema = z.object({
     blueprint: z.boolean().default(true),
     commandPalette: z.boolean().default(true),
     posterStudio: z.boolean().default(true),
-    print: z.boolean().default(true),
     themeSwitch: z.boolean().default(true),
     marquee: z.boolean().default(true),
   }).strict().prefault({}),

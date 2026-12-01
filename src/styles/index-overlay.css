@@ -258,7 +258,7 @@
   scale: 1.1;
 }
 
-.index-dialog .index-dialog__link:focus-visible, .index-dialog .index-dialog__close:focus-visible, .index-dialog .index-dialog__print button:focus-visible {
+.index-dialog .index-dialog__link:focus-visible, .index-dialog .index-dialog__close:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -273,7 +273,7 @@
   padding-top: .7rem;
 }
 
-.index-dialog .index-dialog__aside .meta, .index-dialog .index-dialog__email, .index-dialog .index-dialog__profiles a, .index-dialog .index-dialog__handle, .index-dialog .index-dialog__colophon, .index-dialog .index-dialog__print button, .index-dialog .index-dialog__foot {
+.index-dialog .index-dialog__aside .meta, .index-dialog .index-dialog__email, .index-dialog .index-dialog__profiles a, .index-dialog .index-dialog__handle, .index-dialog .index-dialog__colophon, .index-dialog .index-dialog__foot {
   color: inherit;
 }
 
@@ -295,18 +295,6 @@
 
 .index-dialog .index-dialog__handle {
   font-size: .53rem;
-}
-
-.index-dialog .index-dialog__print button {
-  border: 1px solid currentColor;
-  min-height: 2.75rem;
-  font-size: .56rem;
-}
-
-.index-dialog .index-dialog__print button:hover {
-  border-color: currentColor;
-  background: var(--on-accent);
-  color: var(--accent);
 }
 
 .index-dialog .index-dialog__colophon {
@@ -415,10 +403,5 @@
   .index-dialog *, .index-dialog {
     animation: none!important;
     transition: none!important;
-  }
-}
-@media print {
-  .index-dialog {
-    display: none!important;
   }
 }

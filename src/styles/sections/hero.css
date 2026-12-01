@@ -243,10 +243,3 @@
     font-size: min(14rem,calc(93cqw / var(--name-units)));
   }
 }
-
-@media print {
-
-  .hero {
-    display: none !important;
-  }
-}

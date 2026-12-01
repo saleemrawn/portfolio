@@ -122,3 +122,27 @@
     color: var(--fg-3);
   }
 }
+
+@media (max-width: 47.99rem) {
+  .plate-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.5rem 0.85rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .plate-head__index {
+    padding-top: 0.1rem;
+    font-size: clamp(3rem, 14vw, 4.5rem);
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  .plate-head__main {
+    display: block;
+  }
+
+  .plate-head__title {
+    font-size: clamp(2.2rem, 11.5vw, 3.6rem);
+  }
+}

@@ -9,7 +9,7 @@ import { section, sectionLinks, site, text } from '@/data/site'
 const { email, profiles, name, label, location } = cv.basics
 const locationText = [location?.city, location?.region, location?.countryCode].filter(Boolean).join(', ')
 ---
-<dialog id="indexDialog" class="index-dialog print-hide" aria-labelledby="index-title" data-menu-state="closed">
+<dialog id="indexDialog" class="index-dialog" aria-labelledby="index-title" data-menu-state="closed">
   <div class="index-dialog__artwork" aria-hidden="true">
     <span class="index-dialog__geometry"></span>
     <div class="index-dialog__signature"><ConstructionMark mode="outline" /></div>
@@ -110,16 +110,6 @@ const locationText = [location?.city, location?.region, location?.countryCode].f
             </div>
           )
         }
-
-        {site.features.print && (
-<div class="index-dialog__block">
-          <p class="meta">{text('index.print')}</p>
-          <div class="index-dialog__print">
-            <button type="button" data-print>{text('index.compactPrint')}</button>
-            <button type="button" data-print data-print-mode="poster">{text('index.posterPrint')}</button>
-          </div>
-        </div>
-)}
 
         <div class="index-dialog__block">
           <p class="meta">{text('index.colophon')}</p>

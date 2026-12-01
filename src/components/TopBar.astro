@@ -9,7 +9,7 @@ const [firstName, ...rest] = name.trim().split(/\s+|(?<=[a-z])(?=[A-Z])/)
 const lastName = rest.join('')
 const navigation = sectionLinks.filter(link => link.nav)
 ---
-<header class="topbar print-hide" data-dock data-dock-state="top" data-nav-layout="split">
+<header class="topbar" data-dock data-dock-state="top" data-nav-layout="split">
   <div class="topbar__inner">
     <a class="topbar__brand" href={`#${allSections[0]?.id ?? 'main'}`}>
       <span class="topbar__brand-mark" aria-hidden="true"><ConstructionMark /></span>

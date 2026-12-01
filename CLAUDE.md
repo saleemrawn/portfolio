@@ -48,7 +48,7 @@ Data flow:
 ## Page composition
 
 - There is one page: `src/pages/index.astro` maps section IDs (`top, about, experience, projects, education, skills, gallery, contact`) to `src/components/sections/*`, rendering them in `cv.sections` order with optional `SectionTransition` bridges and the hero marquee between them.
-- `src/layouts/Layout.astro` contains head/SEO/JSON-LD, global chrome (TopBar, SectionRail, IndexDialog, Lightbox, PosterStudio, print poster, loader), and an **inline pre-paint script** that restores palette (`data-theme` on `<html>`) and dark mode (`.dark` class) from localStorage and starts the loader with a fail-open timeout independent of bundled JS. It then boots `initMotion`, `initSiteLoader`, and `initScrollExperience`.
+- `src/layouts/Layout.astro` contains head/SEO/JSON-LD, global chrome (TopBar, SectionRail, IndexDialog, Lightbox, PosterStudio, loader), and an **inline pre-paint script** that restores palette (`data-theme` on `<html>`) and dark mode (`.dark` class) from localStorage and starts the loader with a fail-open timeout independent of bundled JS. It then boots `initMotion`, `initSiteLoader`, and `initScrollExperience`.
 - Browser behavior lives in `src/scripts/*.ts` as `init*` functions, each imported from the `<script>` of the component that owns it. No React/islands; add interactivity the same way.
 - `src/scripts/scroll-experience.ts` is the single scroll controller: it owns the active-section state (nav/rail links), hash navigation, and ScrollTrigger setup via `gsap.matchMedia`. Don't add competing observers for the active section. `section-motion.ts` holds per-chapter timelines.
 
@@ -61,7 +61,6 @@ Data flow:
 
 ## Behavioral constraints for code changes
 
-- Keep the content a real document: no locked full-screen stage, no wheel trapping, no moving sections into dialogs; native touch scrolling, real anchors, keyboard focus, and print must keep working.
+- Keep the content a real document: no locked full-screen stage, no wheel trapping, no moving sections into dialogs; native touch scrolling, real anchors and keyboard focus must keep working.
 - Respect `prefers-reduced-motion` at startup and when it changes; content must remain reachable without JS.
-- Print is supported (compact CV print and A4 poster mode); print changes need checking in a real PDF, and filtered-out skills must still print.
 - E2E tests read `cv.json` through `tests/helpers/cv.ts`, so they follow content changes; layout or behavior changes may need spec updates.

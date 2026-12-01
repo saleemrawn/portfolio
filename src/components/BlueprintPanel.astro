@@ -3,7 +3,7 @@ import { text } from '@/data/site'
 
 const columns = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0'))
 ---
-<div class="blueprint-overlay print-hide" aria-hidden="true">
+<div class="blueprint-overlay" aria-hidden="true">
   <div class="blueprint-overlay__baseline"></div>
   <div class="blueprint-overlay__shell" data-label={text('blueprint.shell')}>
     <div class="blueprint-overlay__cols">
@@ -15,7 +15,7 @@ const columns = Array.from({ length: 12 }, (_, index) => String(index + 1).padSt
 </div>
 
 <button
-  class="blueprint-tab print-hide"
+  class="blueprint-tab"
   type="button"
   data-blueprint-toggle
   aria-pressed="false"
@@ -31,7 +31,7 @@ const columns = Array.from({ length: 12 }, (_, index) => String(index + 1).padSt
 
 <aside
   id="blueprintPanel"
-  class="blueprint-panel print-hide"
+  class="blueprint-panel"
   data-blueprint-panel
   aria-labelledby="blueprint-panel-title"
   hidden

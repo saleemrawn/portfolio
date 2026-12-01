@@ -175,7 +175,6 @@ export function initSiteLoader(): Promise<void> {
       if (event.matches)
         release('reduced-motion')
     }, { signal: listeners.signal })
-    window.addEventListener('beforeprint', () => release('print'), { once: true, signal: listeners.signal })
     window.addEventListener('pageshow', (event) => {
       if (event.persisted)
         release('restored')

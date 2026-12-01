@@ -368,15 +368,3 @@
       display: none !important;
     }
   }
-
-  @media print {
-    .blueprint-overlay,
-    .blueprint-tab,
-    .blueprint-panel {
-      display: none !important;
-    }
-
-    html.blueprint :where(.plate, .plate-head, .work, .project, .school, .skills__group) {
-      outline: none;
-    }
-  }

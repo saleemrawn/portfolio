@@ -1,6 +1,6 @@
 /**
- * Work and project highlights are authored with a leading emoji. The print
- * design uses geometric markers instead, so remove the pictograph but keep the
+ * Work and project highlights are authored with a leading emoji. The design
+ * uses geometric markers instead, so remove the pictograph but keep the
  * sentence untouched.
  */
 export function stripLeadingEmoji(value: string): string {

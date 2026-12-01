@@ -50,10 +50,4 @@
           display: flex;
         }
       }
-
-      @media print {
-        .scene-hud {
-          display: none !important;
-        }
-      }
   }

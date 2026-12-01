@@ -349,14 +349,3 @@ html:not(.js) .topbar__nav a:hover {
     translate: none !important;
   }
 }
-
-@media print {
-
-  #main {
-    padding-top: 0 !important;
-  }
-
-  .topbar {
-    display: none !important;
-  }
-}

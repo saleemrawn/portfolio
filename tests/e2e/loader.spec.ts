@@ -73,7 +73,6 @@ test.describe('site loader', () => {
   })
 
   for (const [event, result] of [
-    ['beforeprint', 'print'],
     ['pagehide', 'departed'],
   ] as const) {
     test(`${event} releases the overlay and its interaction lock`, async ({ page }) => {

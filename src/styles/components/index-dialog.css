@@ -377,30 +377,6 @@
     line-height: 1.5;
   }
 
-  .index-dialog__print {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.35rem;
-  }
-
-  .index-dialog__print button {
-    min-height: 2rem;
-    padding: 0.3rem 0.5rem;
-    border: 1px solid color-mix(in oklab, var(--ink-fg) 35%, transparent);
-    background: transparent;
-    color: var(--ink-fg-2);
-    font-family: var(--font-mono);
-    font-size: 0.55rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .index-dialog__print button:hover {
-    border-color: var(--accent-lit);
-    color: var(--accent-lit);
-  }
-
   .index-dialog__foot {
     display: flex;
     flex-wrap: wrap;

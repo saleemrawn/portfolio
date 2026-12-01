@@ -9,7 +9,6 @@ export const baseCopy: Record<string, string> = {
   'site.profiles': 'Profiles',
   'site.themeCredit': 'Built with Constructa',
   'site.themeDescription': 'A constructivist Astro theme. One file. Entirely yours.',
-  'site.print': 'Print / PDF',
   'site.attribution': 'Code is MIT. Demo content is fictional.',
   'footer.contact': 'Contact',
   'footer.elsewhere': 'Elsewhere',

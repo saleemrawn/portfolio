@@ -236,13 +236,3 @@ html[data-loader-state="revealing"] .site-loader__plate-number {
     overflow: initial;
   }
 }
-
-@media print {
-  .site-loader {
-    display: none !important;
-  }
-
-  html.loader-active {
-    overflow: visible !important;
-  }
-}

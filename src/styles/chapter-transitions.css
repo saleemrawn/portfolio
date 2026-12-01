@@ -271,10 +271,3 @@
     --bridge-progress: 1;
   }
 }
-
-@media print {
-
-  .chapter-transition {
-    display: none !important;
-  }
-}

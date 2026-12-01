@@ -7,7 +7,5 @@
 @import "./styles/foundations/marquee.css";
 @import "./styles/foundations/motion.css";
 @import "./styles/foundations/lightbox.css";
-@import "./styles/foundations/print.css";
-@import "./styles/foundations/print-dossier.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

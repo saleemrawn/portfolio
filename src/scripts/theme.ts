@@ -97,7 +97,6 @@ export function initTheme(): void {
   const toggle = document.getElementById('themeSwitch')
   const storedMode = readPreference(DARK_STORAGE_KEY)
   let hasExplicitMode = storedMode === 'dark' || storedMode === 'light'
-  let wasDark = false
 
   const syncChrome = () => {
     const dark = root.classList.contains('dark')
@@ -136,16 +135,5 @@ export function initTheme(): void {
   window.matchMedia(REDUCED_MOTION_QUERY).addEventListener('change', (event) => {
     if (event.matches)
       activeTransition?.skipTransition()
-  })
-
-  window.addEventListener('beforeprint', () => {
-    activeTransition?.skipTransition()
-    wasDark = root.classList.contains('dark')
-    root.classList.remove('dark')
-  })
-
-  window.addEventListener('afterprint', () => {
-    root.classList.toggle('dark', wasDark)
-    syncChrome()
   })
 }

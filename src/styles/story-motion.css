@@ -85,19 +85,3 @@ html:not(.scroll-ready) .school {
     --record-rule: 1;
   }
 }
-
-@media print {
-  .plate-head::after,
-  .work::after,
-  .school::after {
-    display: none;
-  }
-
-  .work__body,
-  .about__fact,
-  .school,
-  .contact__profile-list li {
-    transform: none !important;
-    clip-path: none !important;
-  }
-}

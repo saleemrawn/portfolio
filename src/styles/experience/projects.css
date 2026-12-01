@@ -276,24 +276,3 @@
     font-size: 0.72rem;
   }
 }
-
-@media print {
-
-  .project__head {
-    display: block !important;
-  }
-
-  .project__spread {
-    display: block !important;
-  }
-
-  .project__symbol, .project__index, .project__media-label {
-    display: none !important;
-  }
-
-  .project__title {
-    font-family: var(--font-display) !important;
-    font-size: 13pt !important;
-    line-height: 1 !important;
-  }
-}
