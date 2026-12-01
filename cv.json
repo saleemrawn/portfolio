@@ -81,15 +81,11 @@
       "personalInfo": [
         {
           "label": "Focus",
-          "value": "Design & development"
+          "value": "Development"
         },
         {
           "label": "Location",
           "value": "London, UK"
-        },
-        {
-          "label": "Practice",
-          "value": "Independent"
         },
         {
           "label": "Approach",
@@ -834,7 +830,7 @@
     "common.source": "Source",
     "common.noPreview": "No preview",
     "common.highlights": "Highlights",
-    "common.directLine": "Direct line",
+    "common.directLine": "Email",
     "common.location": "Location",
     "common.localTime": "Local time",
     "common.copy": "Copy",
@@ -871,7 +867,7 @@
     "about.manifestoFirst": "Curiosity in.",
     "about.manifestoMiddle": "Useful things",
     "about.manifestoLast": "out.",
-    "about.note": "A fictional profile. A fully working theme.",
+    "about.note": "",
     "about.principle": "Operating principle",
     "about.values": "Values",
     "about.method": "Working method",
@@ -902,9 +898,9 @@
     "education.verify": "Verify credential",
     "education.asideTitle": "Plate note",
     "education.aside": "Education supplies the frame; practice supplies the proof.",
-    "projects.index": "Index of works",
-    "projects.select": "Select a case",
-    "projects.selected": "Selected work",
+    "projects.index": "Index",
+    "projects.select": "Select a project",
+    "projects.selected": "Selected projects",
     "projects.explore": "Scroll to explore",
     "projects.navigation": "Choose a project",
     "case.closeLabel": "Close case file",
@@ -925,7 +921,7 @@
     "skills.beginner": "Beginner",
     "skills.entries": "entries",
     "skills.categories": "categories",
-    "skills.inventory": "Machine-readable inventory",
+    "skills.inventory": "",
     "skills.footnote": "The board is the raw material. The case files are the evidence.",
     "gallery.empty": "No images in this collection.",
     "gallery.intro": "Field notes",
@@ -950,9 +946,9 @@
     "gallery.printLabel": "Move print {number}: {caption}",
     "gallery.printMoved": "Print {number} moved.",
     "contact.intro": "Good things start with a conversation",
-    "contact.statementFirst": "Let's make",
-    "contact.statementMiddle": "something",
-    "contact.statementLast": "matter.",
+    "contact.statementFirst": "Say",
+    "contact.statementMiddle": "Hello.",
+    "contact.statementLast": "",
     "contact.copyLabel": "Copy {email} to clipboard",
     "contact.copied": "Copied",
     "contact.selected": "Selected",
@@ -961,8 +957,8 @@
     "contact.note": "This is the Constructa theme demo. Replace this address and every line of copy in cv.json.",
     "contact.details": "Contact details",
     "contact.statusLabel": "Status",
-    "contact.status": "Open to collaboration",
-    "contact.statusNote": "A fictional designer profile showing what your portfolio can become.",
+    "contact.status": "Available for work",
+    "contact.statusNote": "",
     "contact.elsewhere": "Elsewhere / Profiles",
     "contact.channels": "channels",
     "contact.end": "End of dossier",
