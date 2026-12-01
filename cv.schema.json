@@ -1336,13 +1336,6 @@
             "Close full record"
           ]
         },
-        "experience.intro": {
-          "type": "string",
-          "description": "Interface copy: experience.intro. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "From ideas to working systems"
-          ]
-        },
         "experience.openRecord": {
           "type": "string",
           "description": "Interface copy: experience.openRecord. Keep any {placeholder} tokens intact.",
@@ -1362,13 +1355,6 @@
           "description": "Interface copy: experience.stackLabel. Keep any {placeholder} tokens intact.",
           "examples": [
             "{name} tech stack"
-          ]
-        },
-        "experience.statement": {
-          "type": "string",
-          "description": "Interface copy: experience.statement. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Ship the whole system, not just the surface."
           ]
         },
         "footer.build": {
@@ -2232,13 +2218,6 @@
             "Intermediate"
           ]
         },
-        "skills.intro": {
-          "type": "string",
-          "description": "Interface copy: skills.intro. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Working materials"
-          ]
-        },
         "skills.inventory": {
           "type": "string",
           "description": "Interface copy: skills.inventory. Keep any {placeholder} tokens intact.",
@@ -2246,25 +2225,11 @@
             "Machine-readable inventory"
           ]
         },
-        "skills.note": {
-          "type": "string",
-          "description": "Interface copy: skills.note. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Levels describe working fluency. Filter the board to inspect a discipline."
-          ]
-        },
         "skills.other": {
           "type": "string",
           "description": "Interface copy: skills.other. Keep any {placeholder} tokens intact.",
           "examples": [
             "Other"
-          ]
-        },
-        "skills.statement": {
-          "type": "string",
-          "description": "Interface copy: skills.statement. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "The stack is a set of tools, not a personality."
           ]
         },
         "skills.status": {

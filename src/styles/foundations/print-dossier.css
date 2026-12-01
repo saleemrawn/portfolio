@@ -111,20 +111,6 @@
     text-align: left !important;
   }
 
-  .work-intro {
-    display: block !important;
-    margin-bottom: 3mm !important;
-  }
-
-  .work-intro__statement {
-    max-width: none !important;
-    font-size: 9pt !important;
-  }
-
-  .work-intro__range {
-    display: none !important;
-  }
-
   .work {
     display: block !important;
     padding-block: 3mm !important;
@@ -367,10 +353,6 @@
     font-size: 10pt !important;
   }
 
-  .skills__note {
-    display: none !important;
-  }
-
   .cert__facts {
     margin-block: 1.5mm !important;
     padding-top: 1mm !important;
@@ -397,26 +379,6 @@
   }
 
   .education__aside-note p {
-    font-size: 7pt !important;
-  }
-
-  .skills__intro {
-    display: block !important;
-    margin-bottom: 3mm !important;
-  }
-
-  .skills__intro .kicker {
-    margin-bottom: 1mm !important;
-  }
-
-  .skills__statement {
-    margin: 0 0 1mm !important;
-    font-size: 12pt !important;
-    line-height: 1.15 !important;
-  }
-
-  .skills__note {
-    max-width: none !important;
     font-size: 7pt !important;
   }
 

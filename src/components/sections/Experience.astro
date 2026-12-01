@@ -18,24 +18,8 @@ const work: typeof cv.work = [
     highlights: item.highlights,
   })),
 ]
-const currentCount = work.filter(item => !item.endDate).length
-const years = work.flatMap(item => [
-getYear(item.startDate),
-getYear(item.endDate),
-]).filter((year): year is string => Boolean(year)).sort()
-const lastYear = currentCount > 0
-? text('common.present')
-: years.at(-1)
 ---
 <Section id="experience">
-  <div class="work-intro" data-scroll>
-    <p class="kicker">{text('experience.intro')}</p>
-    <p class="work-intro__statement">
-      {text('experience.statement')}
-    </p>
-    {years.length > 0 && <span class="mono work-intro__range">{years[0]} → {lastYear}</span>}
-  </div>
-
   <ol class="work-list">
     {
       work.map((item, index) => {

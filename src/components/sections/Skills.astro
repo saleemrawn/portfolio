@@ -9,16 +9,6 @@ const groups = groupSkillsByCategory(cv.skills.map(skill => ({ ...skill, categor
 const total = cv.skills.length
 ---
 <Section id="skills">
-  <div class="skills__intro" data-scroll>
-    <p class="kicker">{text('skills.intro')}</p>
-    <p class="skills__statement display">
-      {text('skills.statement')}
-    </p>
-    <p class="skills__note">
-      {text('skills.note')}
-    </p>
-  </div>
-
   <div class="skills__controls" data-scroll>
     <div class="skills__filters" role="group" aria-label={text('skills.filterLabel')}>
       <button class="skills__filter" type="button" data-skill-filter="all" aria-pressed="true">
