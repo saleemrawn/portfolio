@@ -132,23 +132,6 @@
     font-size: 1.3rem;
   }
 
-  .about__quote {
-    padding: 1.5rem;
-    margin-block: 3.5rem;
-  }
-
-  .about__quote-text {
-    font-size: 2.5rem;
-  }
-
-  .about__quote-mark {
-    font-size: 8rem;
-  }
-
-  .about__values {
-    gap: 0.7rem;
-  }
-
   .project-index {
     margin-bottom: 3rem;
   }

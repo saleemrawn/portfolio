@@ -81,7 +81,6 @@
   .print-hide,
   .skip-link,
   .hero,
-  .about__quote,
   .project-index,
   .project__media-wrap,
   .project__footer,
@@ -157,8 +156,7 @@
   .work,
   .project,
   .school,
-  .cert,
-  .about__trait {
+  .cert {
     break-inside: avoid;
   }
 

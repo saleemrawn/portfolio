@@ -5,7 +5,7 @@ export function initReveals(main: HTMLElement): void {
   for (const element of main.querySelectorAll<HTMLElement>('[data-scroll], [data-reveal]')) {
     if (element.closest('[data-project-scroll="true"]'))
       continue
-    if (element.matches('.about__quote, .about__fact, .work__body, .school, .contact__statement-wrap'))
+    if (element.matches('.about__fact, .work__body, .school, .contact__statement-wrap'))
       continue
     const media = element.dataset.scroll === 'media'
     gsap.fromTo(element, {
@@ -134,21 +134,6 @@ function initAboutTimeline(main: HTMLElement): void {
         start: 'top 85%',
         end: 'top 45%',
         scrub: 0.65,
-      },
-    })
-  }
-  const quote = main.querySelector('.about__quote')
-  if (quote) {
-    gsap.fromTo(quote, { '--quote-rule': 0, 'rotation': -1.2, 'clipPath': 'inset(0% 3% 0% 3%)' }, {
-      '--quote-rule': 1,
-      'rotation': 0,
-      'clipPath': 'inset(0% 0% 0% 0%)',
-      'ease': 'none',
-      'scrollTrigger': {
-        trigger: quote,
-        start: 'top 90%',
-        end: 'top 35%',
-        scrub: 0.8,
       },
     })
   }

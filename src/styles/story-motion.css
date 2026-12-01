@@ -11,15 +11,6 @@
   pointer-events: none;
 }
 
-.about__quote {
-  transform-origin: 40% 70%;
-}
-
-.about__quote::after {
-  transform: scaleX(var(--quote-rule, 1));
-  transform-origin: left;
-}
-
 .work,
 .school {
   --record-rule: 0;
@@ -93,11 +84,6 @@ html:not(.scroll-ready) .school {
   .school {
     --record-rule: 1;
   }
-
-  .about__quote {
-    transform: none !important;
-    clip-path: none !important;
-  }
 }
 
 @media print {
@@ -109,7 +95,6 @@ html:not(.scroll-ready) .school {
 
   .work__body,
   .about__fact,
-  .about__quote,
   .school,
   .contact__profile-list li {
     transform: none !important;
