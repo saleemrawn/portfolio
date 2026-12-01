@@ -342,6 +342,7 @@
   }
 
   .project__repo {
+    align-items: center;
     min-height: 2.75rem;
     color: var(--fg-2);
     font-size: 0.62rem;
