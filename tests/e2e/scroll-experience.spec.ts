@@ -2,6 +2,9 @@ import { expect, test } from '@playwright/test'
 import { cv } from '../helpers/cv'
 import { goToProject, goToSection, waitForScrollReady } from './scroll-helpers'
 
+const enabledSectionIds = cv.sections.filter(section => section.enabled).map(section => section.id)
+const sectionAfterProjects = enabledSectionIds[enabledSectionIds.indexOf('projects') + 1]
+
 test.describe('section-driven experience', () => {
   test('section progress follows actual document scrolling', async ({ page }) => {
     await page.goto('./')
@@ -33,8 +36,8 @@ test.describe('section-driven experience', () => {
 
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrollBefore + 300)
     await expect.poll(() => first.evaluate(element => element.getBoundingClientRect().left)).toBeLessThan(before - 150)
-    await goToSection(page, 'education')
-    await expect(page.locator('#education-title')).toBeInViewport()
+    await goToSection(page, sectionAfterProjects)
+    await expect(page.locator(`#${sectionAfterProjects}-title`)).toBeInViewport()
   })
 
   test('project deep links reveal the requested case on load and reload', async ({ page }) => {

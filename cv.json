@@ -250,7 +250,7 @@
       "tagline": "Learning",
       "tone": "paper",
       "nav": false,
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "skills",
