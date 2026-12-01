@@ -150,6 +150,10 @@
               "default": true,
               "type": "boolean"
             },
+            "caseFiles": {
+              "default": true,
+              "type": "boolean"
+            },
             "cursor": {
               "default": true,
               "type": "boolean"

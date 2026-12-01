@@ -99,6 +99,7 @@ test.describe('section-driven experience', () => {
   })
 
   test('case files browse with arrow keys and return focus to the document', async ({ page }) => {
+    test.skip(!cv.site.features.caseFiles, 'Case files are disabled in cv.json')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToProject(page, 2)

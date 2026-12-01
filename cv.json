@@ -28,6 +28,7 @@
       "smoothScroll": true,
       "scrollMotion": true,
       "projectExhibition": false,
+      "caseFiles": false,
       "cursor": true,
       "blueprint": true,
       "commandPalette": true,

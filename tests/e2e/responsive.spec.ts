@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { cv } from '../helpers/cv'
 import { goToSection, SECTION_IDS, waitForScrollReady } from './scroll-helpers'
 
 test.describe('responsive layout', () => {
@@ -65,11 +66,16 @@ test.describe('responsive layout', () => {
     const first = await page.locator('#project-1').boundingBox()
     const second = await page.locator('#project-2').boundingBox()
     expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.height)
-    const trigger = page.locator('#project-1 [data-case-open]')
-    await trigger.click()
-    await expect(page.locator('#projectCase')).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(trigger).toBeFocused()
+    if (cv.site.features.caseFiles) {
+      const trigger = page.locator('#project-1 [data-case-open]')
+      await trigger.click()
+      await expect(page.locator('#projectCase')).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(trigger).toBeFocused()
+    }
+    else {
+      await expect(page.locator('[data-case-open], #projectCase')).toHaveCount(0)
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
   })
 })

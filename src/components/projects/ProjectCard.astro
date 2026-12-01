@@ -2,7 +2,7 @@
 import type { ProjectRecord } from './types'
 import ConstructionMark from '@/components/ConstructionMark.astro'
 import Icon from '@/components/ui/Icon.astro'
-import { asset, text } from '@/data/site'
+import { asset, site, text } from '@/data/site'
 import { stripLeadingEmoji } from '@/utils/text'
 import ProjectArtwork from './ProjectArtwork.astro'
 import ProjectLinks from './ProjectLinks.astro'
@@ -75,10 +75,12 @@ const titleSize = Math.min(7.5, 85 / Math.max(project.name.length, 8))
         </ul>
       )}
       <footer class="project__footer">
-        <button class="btn" type="button" data-case-open data-case-index={index} aria-haspopup="dialog" aria-controls="projectCase" aria-label={text('common.caseLabel').replace('{name}', project.name)}>
-          <Icon name="mdi:file-document-outline" width={15} height={15} aria-hidden="true" />
-          {text('common.caseFile')}
-        </button>
+        {site.features.caseFiles && (
+          <button class="btn" type="button" data-case-open data-case-index={index} aria-haspopup="dialog" aria-controls="projectCase" aria-label={text('common.caseLabel').replace('{name}', project.name)}>
+            <Icon name="mdi:file-document-outline" width={15} height={15} aria-hidden="true" />
+            {text('common.caseFile')}
+          </button>
+        )}
         <ProjectLinks project={project} variant="project" />
       </footer>
     </div>

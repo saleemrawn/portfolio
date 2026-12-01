@@ -4,7 +4,7 @@ import ProjectCard from '@/components/projects/ProjectCard.astro'
 import Section from '@/components/Section.astro'
 import Arrow from '@/components/ui/Arrow.astro'
 import { cv } from '@/data/cv'
-import { text } from '@/data/site'
+import { site, text } from '@/data/site'
 
 const projects = cv.projects
 const indexLabel = text('projects.index')
@@ -59,7 +59,7 @@ const indexLabel = text('projects.index')
     </div>
   </div>
 
-  <ProjectCase />
+  {site.features.caseFiles && <ProjectCase />}
 </Section>
 
 <style is:global>
