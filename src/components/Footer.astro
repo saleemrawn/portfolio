@@ -5,6 +5,7 @@ import { allSections, sectionLinks, site, text } from '@/data/site'
 
 const { name, email, url, beian, profiles, location } = cv.basics
 const year = new Date().getFullYear()
+const rights = text('footer.rights')
 const locationText = [location?.address, location?.region].filter(Boolean).join(', ')
 ---
 <footer class="footer">
@@ -65,7 +66,7 @@ const locationText = [location?.address, location?.region].filter(Boolean).join(
     <div class="footer__legal">
       <p class="mono">© {site.footer.copyrightStart}{site.footer.copyrightStart !== year
 ? `–${year}`
-: ''} {name} / {text('footer.rights')}</p>
+: ''} {name}{rights && ` / ${rights}`}</p>
       <div class="footer__legal-links">
         {beian?.mint && (
           <a class="mono" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">

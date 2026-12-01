@@ -16,6 +16,8 @@ location?.countryCode,
 ].filter(Boolean)),
 ].join(', ')
 const year = new Date().getFullYear()
+const note = text('contact.note')
+const statusNote = text('contact.statusNote')
 ---
 <Section id="contact">
   <div class="contact">
@@ -56,9 +58,7 @@ const year = new Date().getFullYear()
       </div>
 )}
 
-      <p class="contact__note" data-scroll>
-        {text('contact.note')}
-      </p>
+      {note && <p class="contact__note" data-scroll>{note}</p>}
     </div>
 
     <aside class="contact__aside" aria-label={text('contact.details')}>
@@ -78,9 +78,7 @@ const year = new Date().getFullYear()
           <span class="status-dot" aria-hidden="true" />
           {text('contact.status')}
         </p>
-        <p class="contact__status-note">
-          {text('contact.statusNote')}
-        </p>
+        {statusNote && <p class="contact__status-note">{statusNote}</p>}
       </div>
 
       <span class="contact__year display" aria-hidden="true">{year}</span>
