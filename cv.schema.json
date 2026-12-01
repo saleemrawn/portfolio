@@ -1126,13 +1126,6 @@
             "Make your own poster"
           ]
         },
-        "contact.seal": {
-          "type": "string",
-          "description": "Interface copy: contact.seal. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Open to conversation"
-          ]
-        },
         "contact.selected": {
           "type": "string",
           "description": "Interface copy: contact.selected. Keep any {placeholder} tokens intact.",

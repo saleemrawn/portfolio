@@ -33,19 +33,6 @@
   gap: 1.75rem;
 }
 
-.contact__seal {
-  width: clamp(8rem, 15vw, 13.5rem);
-  margin: -1rem 0 0 auto;
-  color: var(--fg);
-}
-
-.contact__seal text {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  fill: currentColor;
-  letter-spacing: 1.25px;
-}
-
 .contact__panel {
   background: transparent;
   color: var(--fg);

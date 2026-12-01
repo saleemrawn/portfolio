@@ -255,7 +255,7 @@ function initProjectTimelines(main: HTMLElement): void {
 }
 
 function initMaterialTimelines(main: HTMLElement): void {
-  for (const seal of main.querySelectorAll('.cert__seal, [data-contact-seal]')) {
+  for (const seal of main.querySelectorAll('.cert__seal')) {
     gsap.fromTo(seal, { rotation: -28 }, {
       rotation: 16,
       ease: 'none',

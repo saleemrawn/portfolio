@@ -135,7 +135,6 @@ export const componentCopy: Record<string, string> = {
   'contact.copyFailed': 'Copy failed',
   'contact.note': 'For collaborations, product work, or a good conversation. The inbox is the fastest route.',
   'contact.details': 'Contact details',
-  'contact.seal': 'Open to conversation',
   'contact.statusLabel': 'Status',
   'contact.status': 'Open to conversation',
   'contact.statusNote': 'Thoughtful projects and good collaborators are always welcome.',

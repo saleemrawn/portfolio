@@ -62,14 +62,6 @@ const year = new Date().getFullYear()
     </div>
 
     <aside class="contact__aside" aria-label={text('contact.details')}>
-      <div class="contact__seal" data-contact-seal aria-hidden="true">
-        <svg viewBox="0 0 200 200" fill="none">
-          <defs><path id="contact-seal-path" d="M100 100m-77 0a77 77 0 1 1 154 0a77 77 0 1 1-154 0" /></defs>
-          <circle cx="100" cy="100" r="96" stroke="currentColor" />
-          <text><textPath href="#contact-seal-path">{text('contact.seal').toUpperCase()} / {name.toUpperCase()} / </textPath></text>
-          <path d="M62 139 137 64M62 64h75v75" stroke="currentColor" stroke-width="4" />
-        </svg>
-      </div>
       <div class="contact__panel" data-scroll="right">
         <span class="meta">{text('common.location')}</span>
         <p class="contact__place display">{locationText}</p>
