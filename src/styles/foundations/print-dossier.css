@@ -429,15 +429,6 @@
     padding: 0.1mm 0.6mm !important;
   }
 
-  .skills__foot {
-    margin-top: 2mm !important;
-    font-size: 6.5pt !important;
-  }
-
-  .skills__foot-note {
-    font-size: 7pt !important;
-  }
-
   .project__footer,
   .project__media-wrap,
   .project-index,

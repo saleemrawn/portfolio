@@ -36,7 +36,6 @@
   .skills__filter:hover { border-color: var(--fg); color: var(--fg); }
   .skills__filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .skills__filter-count { font-size: 0.6rem; color: inherit; }
-  .skills__status { color: var(--accent-text); font-size: 0.62rem; }
   .skills__legend { display: none; }
 
   .skills__group {
@@ -85,9 +84,6 @@
   .skill--expert .skill__notches i { background: var(--accent); border-color: var(--accent); }
   .skill--intermediate .skill__notches i:nth-child(-n + 2), .skill--beginner .skill__notches i:first-child { background: var(--fg); border-color: var(--fg); }
 
-  .skills__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--fg-3); }
-  .skills__foot .mono { font-size: 0.6rem; }
-  .skills__foot-note { max-width: 36ch; font-size: var(--fs-small); color: var(--fg-2); }
 
   @media (max-width: 63.99rem) {
     .skills__group { grid-template-columns: 1fr; gap: 1rem; }

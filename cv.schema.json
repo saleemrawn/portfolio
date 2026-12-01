@@ -2120,13 +2120,6 @@
             "Beginner"
           ]
         },
-        "skills.categories": {
-          "type": "string",
-          "description": "Interface copy: skills.categories. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "categories"
-          ]
-        },
         "skills.categoryStatus": {
           "type": "string",
           "description": "Interface copy: skills.categoryStatus. Keep any {placeholder} tokens intact.",
@@ -2155,25 +2148,11 @@
             "Filter skills by category"
           ]
         },
-        "skills.footnote": {
-          "type": "string",
-          "description": "Interface copy: skills.footnote. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "The board is the raw material. The case files are the evidence."
-          ]
-        },
         "skills.intermediate": {
           "type": "string",
           "description": "Interface copy: skills.intermediate. Keep any {placeholder} tokens intact.",
           "examples": [
             "Intermediate"
-          ]
-        },
-        "skills.inventory": {
-          "type": "string",
-          "description": "Interface copy: skills.inventory. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Machine-readable inventory"
           ]
         },
         "skills.other": {

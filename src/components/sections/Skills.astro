@@ -7,12 +7,6 @@ import { groupSkillsByCategory } from '@/utils/skills'
 
 const groups = groupSkillsByCategory(cv.skills.map(skill => ({ ...skill, category: skill.category?.trim() || text('skills.other') })))
 const total = cv.skills.length
-const footnote = text('skills.footnote')
-const inventoryLine = [
-  text('skills.inventory'),
-  `${String(total).padStart(2, '0')} ${text('skills.entries')}`,
-  `${String(groups.length).padStart(2, '0')} ${text('skills.categories')}`,
-].filter(Boolean).join(' · ')
 ---
 <Section id="skills">
   <div class="skills__controls" data-scroll>
@@ -30,7 +24,7 @@ const inventoryLine = [
         ))
       }
     </div>
-    <p class="skills__status mono" data-skill-status aria-live="polite">
+    <p class="sr-only" data-skill-status aria-live="polite">
       {text('skills.status').replace('{count}', String(total).padStart(2, '0')).replace('{category}', text('skills.allCategories'))}
     </p>
   </div>
@@ -76,11 +70,6 @@ const inventoryLine = [
         </section>
       ))
     }
-  </div>
-
-  <div class="skills__foot" data-scroll>
-    <p class="mono">{inventoryLine}</p>
-    {footnote && <p class="skills__foot-note">{footnote}</p>}
   </div>
 </Section>
 
