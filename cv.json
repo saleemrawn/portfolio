@@ -162,8 +162,8 @@
     ],
     "role": "Independent designer & developer",
     "description": "Thoughtful interfaces. Useful systems. A little unexpected.",
-    "location": "London, United Kingdom",
-    "availability": "Available for select collaborations",
+    "location": "London, UK",
+    "availability": "Available for work",
     "cta": {
       "label": "Explore the work",
       "href": "#projects"
@@ -187,7 +187,7 @@
       }
     ],
     "note": "Design with intent. Build for people.",
-    "scrollLabel": "Scroll to unfold",
+    "scrollLabel": "Scroll",
     "typography": {
       "mixed": false,
       "shuffle": false,
