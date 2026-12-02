@@ -2,10 +2,6 @@
   .topbar__nav {
     gap: 1rem;
   }
-
-  .rail {
-    display: none;
-  }
 }
 
 @media (max-width: 63.99rem) {

@@ -90,8 +90,6 @@ function updateSectionState(context: ScrollContext): void {
   if (bar)
     bar.style.transform = `scaleX(${pageProgress})`
 
-  const footer = document.querySelector<HTMLElement>('.footer')
-  context.root.classList.toggle('rail-hidden', Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight * 0.85))
   document.dispatchEvent(new CustomEvent('portfolio:section', {
     detail: {
       id: active.id,
@@ -388,7 +386,7 @@ export function initScrollExperience(): void {
       height: 0,
     })),
     links: [
-      ...document.querySelectorAll<HTMLAnchorElement>('.topbar__nav a, [data-rail-link]'),
+      ...document.querySelectorAll<HTMLAnchorElement>('.topbar__nav a'),
     ],
     navigationTarget: hashTarget(initialHash)?.id,
     navigationTimer: undefined,
