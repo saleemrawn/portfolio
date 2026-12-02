@@ -1,0 +1,68 @@
+/* About brand plate: black ground with brand-yellow ink in both colour modes,
+   set in Space Grotesk (mono text stays mono). Unlayered, so it overrides the
+   layered tone-* classes and the palette accents. */
+#about {
+  --bg: var(--brand-black);
+  --bg-2: var(--brand-black);
+  --panel: var(--brand-black);
+  --panel-2: var(--brand-black);
+  --fg: var(--brand-yellow);
+  --fg-2: var(--brand-yellow);
+  --fg-3: var(--brand-yellow);
+  --accent: var(--brand-yellow);
+  --accent-text: var(--brand-yellow);
+  --accent-lit: var(--brand-yellow);
+  --on-accent: var(--brand-black);
+  --line: color-mix(in srgb, var(--brand-yellow) 30%, transparent);
+  --line-soft: color-mix(in srgb, var(--brand-yellow) 16%, transparent);
+  --focus: var(--brand-yellow);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --brand-tracking: -0.035em;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#about .plate-head__title {
+  font-weight: 700;
+  line-height: 1; /* room for descenders under overflow: clip */
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+/* The manifesto was tuned for single-weight Anton; give it the hero's bold. */
+#about .about__manifesto {
+  font-weight: 700;
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+/* Space Grotesk has no italic: keep the former serif accent upright. */
+#about .about__manifesto em {
+  font-style: normal;
+}
+
+#about .kicker {
+  color: #fff;
+}
+
+#about .kicker::before {
+  background: currentColor;
+}
+
+#about .about__fact-label {
+  color: #fff;
+}
+
+#about .about__fact-index {
+  color: var(--brand-yellow);
+}
+
+#about .about__fact-value {
+  color: var(--brand-yellow);
+  font-weight: 400;
+}
+
+#about .plate__end-rule > span {
+  background: var(--brand-yellow);
+}

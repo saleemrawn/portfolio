@@ -6,15 +6,35 @@ import { text } from '@/data/site'
 const { about, summary } = cv.basics
 const personalInfo = about?.personalInfo ?? []
 const intro = text('about.intro')
+const manifestoParts = [
+  { key: 'about.manifestoFirst', isEmphasis: false },
+  { key: 'about.manifestoMiddle', isEmphasis: true },
+  { key: 'about.manifestoLast', isEmphasis: false },
+]
+const manifesto = manifestoParts
+  .map(({ key, isEmphasis }) => {
+    const words = text(key).split(/\s+/).filter(Boolean)
+    return { isEmphasis, words }
+  })
+  .filter(part => part.words.length > 0)
 ---
 <Section id="about">
   <div class="about__top">
     <div class="about__intro" data-scroll>
       {intro && <p class="kicker">{intro}</p>}
       <p class="about__manifesto" data-ink-text>
-        {text('about.manifestoFirst').split(/\s+/).map(word => <><span data-ink-word>{word}</span>{' '}</>)}<br />
-        <em>{text('about.manifestoMiddle').split(/\s+/).map(word => <><span data-ink-word>{word}</span>{' '}</>)}</em><br />
-        {text('about.manifestoLast').split(/\s+/).map(word => <><span data-ink-word>{word}</span>{' '}</>)}
+        {
+          manifesto.map((part, i) => {
+            const words = part.words.map(word => <><span data-ink-word>{word}</span>{' '}</>)
+            return (
+              <>
+                {i > 0 && <br />}
+                {part.isEmphasis && <em>{words}</em>}
+                {!part.isEmphasis && words}
+              </>
+            )
+          })
+        }
       </p>
       {summary && <p class="about__summary">{summary}</p>}
       <p class="about__note mono">
