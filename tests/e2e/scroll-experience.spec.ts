@@ -122,6 +122,7 @@ test.describe('section-driven experience', () => {
   })
 
   test('blueprint mode toggles with G and closes with Escape', async ({ page, isMobile }) => {
+    test.skip(!cv.site.features.blueprint, 'Blueprint mode is disabled in cv.json')
     test.skip(isMobile, 'The spec overlay is desktop-only')
     await page.goto('./')
     await waitForScrollReady(page)
