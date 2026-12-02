@@ -19,13 +19,23 @@ async function clickStickyControl(page: Page, control: Locator): Promise<void> {
   await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
 }
 
+/** Opens the index from the header button, or with Ctrl/⌘K where the button is hidden (desktop). */
+export async function openIndex(page: Page): Promise<void> {
+  const trigger = page.locator('[data-index-open]')
+  if (await trigger.isVisible())
+    await clickStickyControl(page, trigger)
+  else
+    await page.keyboard.press('ControlOrMeta+k')
+  await expect(page.locator('#indexDialog')).toHaveAttribute('data-menu-state', /^(opening|open)$/)
+}
+
 export async function goToSection(page: Page, section: (typeof SECTION_IDS)[number]): Promise<void> {
   const topbarLink = page.locator(`.topbar a[href="#${section}"]`)
   if (await topbarLink.isVisible()) {
     await clickStickyControl(page, topbarLink)
   }
   else {
-    await clickStickyControl(page, page.locator('[data-index-open]'))
+    await openIndex(page)
     await page.locator(`#indexDialog [data-index-link][href="#${section}"]`).click()
     await expect(page.locator('#indexDialog')).toBeHidden()
   }

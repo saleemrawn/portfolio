@@ -72,9 +72,8 @@ export function initFloatingNav(): void {
   const enter = () => {
     if (reduced.matches)
       return
-    entrance = gsap.fromTo(tiles, { y: -22, rotation: -2 }, {
+    entrance = gsap.fromTo(tiles, { y: -22 }, {
       y: 0,
-      rotation: 0,
       duration: 0.65,
       stagger: 0.055,
       ease: 'power3.out',

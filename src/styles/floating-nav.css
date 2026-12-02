@@ -1,286 +1,283 @@
+/* Header: a flat signal bar. Black slabs always run the full bar height;
+   one slab slides between nav links to mark the current or hovered section. */
+
 :root {
   --brand-yellow: #fff601;
   --brand-black: #000;
-  --dock-border: 1px;
-  --header-height: 6rem; /* 96px, bottom border included */
+  --header-height: 5rem; /* 80px, bottom rule included; offsets #main */
 }
 
 #main {
   padding-top: var(--header-height);
 }
 
-/* Header palette: yellow/black brand bar, inverted in dark mode. */
 .topbar {
   --topbar-bg: var(--brand-yellow);
   --topbar-ink: var(--brand-black);
-  --topbar-logo-hover: #fff;
-  --topbar-highlight-bg: var(--brand-black); /* nav hover/selected tile + accent bar */
-  --topbar-highlight-ink: #fff;
-  --topbar-tool-bg: var(--brand-black);
-  --topbar-tool-ink: #fff;
-  --topbar-tool-bg-hover: #fff;
-  --topbar-tool-ink-hover: var(--brand-black);
-  --topbar-control-padding: 1rem 1.5rem; /* 16px 24px */
-  --topbar-logo-height: 2.5rem; /* 40px */
-  --topbar-control-size: calc(1.3em + 2rem); /* text line + 16px top/bottom, matching the nav links */
+  --topbar-slab: var(--brand-black);
+  --topbar-slab-ink: #fff;
+  --topbar-height: var(--header-height);
+  --topbar-compact-height: 4rem; /* 64px once the page has scrolled */
+  --topbar-logo-height: 2.5rem;
+  --topbar-edge: min(var(--gutter), 1.5rem); /* space before the logo and after the last control */
+  --topbar-link-pad: 1.5rem; /* 24px either side of nav links and the theme toggle */
+  --topbar-slide: 0.45s var(--ease-expo);
+  --focus: var(--topbar-ink);
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  width: 100%;
+  height: var(--topbar-height);
+  border-bottom: 1px solid var(--topbar-ink);
+  background: var(--topbar-bg);
+  color: var(--topbar-ink);
+  transition: height 0.35s var(--ease-expo), background-color 0.25s, border-color 0.25s;
 }
 
 :root.dark .topbar {
   --topbar-bg: var(--brand-black);
   --topbar-ink: var(--brand-yellow);
-  --topbar-tool-bg: var(--brand-yellow);
-  --topbar-tool-ink: var(--brand-black);
-  --topbar-highlight-bg: #fff;
-  --topbar-highlight-ink: var(--brand-black);
+  --topbar-slab: var(--brand-yellow);
+  --topbar-slab-ink: var(--brand-black);
 }
 
-.topbar[data-nav-layout="split"] {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 60;
-  width: 100%;
-  height: var(--header-height);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-bottom: var(--dock-border) solid var(--topbar-ink);
-  border-radius: 0;
-  background: var(--topbar-bg);
-  color: var(--topbar-ink);
-  backdrop-filter: none;
-  box-shadow: none;
-  transition: background-color 0.25s, border-color 0.25s;
+.topbar[data-dock-state="scrolled"] {
+  --topbar-height: var(--topbar-compact-height);
+  --topbar-logo-height: 2rem;
 }
 
-.topbar[data-nav-layout="split"] .topbar__inner {
+.topbar__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   align-items: center;
-  column-gap: 0.5rem;
   width: 100%;
   height: 100%;
-  min-height: 0;
-  padding: 0 var(--gutter);
+  padding-inline: var(--topbar-edge);
 }
 
-.topbar[data-nav-layout="split"] .topbar__brand,
-.topbar[data-nav-layout="split"] .topbar__appearance,
-.topbar[data-nav-layout="split"] .topbar__index-tile,
-.topbar[data-nav-layout="split"] .topbar__nav a {
-  position: relative;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  backdrop-filter: none;
-  box-shadow: none;
-  transition: background-color 0.25s, color 0.25s;
+/* Controls in the bar fill its height so slabs meet the bottom rule. */
+.topbar__nav,
+.topbar__appearance,
+.topbar__index-tile {
+  align-self: stretch;
 }
 
-/* Brand: the mark only, in header ink. */
-.topbar[data-nav-layout="split"] .topbar__brand {
+.topbar :focus-visible {
+  outline: 2px solid var(--topbar-slab-ink);
+  outline-offset: -6px;
+}
+
+/* Brand: the mark in header ink; its two letterforms part on hover. */
+.topbar__brand {
   display: inline-flex;
   justify-self: start;
   align-items: center;
-  padding: 0;
   color: var(--topbar-ink);
 }
 
-.topbar[data-nav-layout="split"] .topbar__brand:hover,
-.topbar[data-nav-layout="split"] .topbar__brand:focus-visible {
-  color: var(--topbar-logo-hover);
+.topbar__brand:focus-visible {
+  outline-color: var(--topbar-ink);
+  outline-offset: 6px;
 }
 
-.topbar[data-nav-layout="split"] .topbar__brand-mark {
+.topbar__brand-mark {
   display: block;
-  width: auto;
   height: var(--topbar-logo-height);
-  flex-shrink: 0;
-  background: transparent;
-  color: inherit;
-  transform: none;
+  transition: height 0.35s var(--ease-expo);
 }
 
-/* Navigation: bold text links; hover/selected become a solid ink tile. */
-.topbar[data-nav-layout="split"] .topbar__nav {
+/* The split pushes both letterforms past the viewBox; let them draw outside it. */
+.topbar__brand .brand-logo {
+  overflow: visible;
+}
+
+.topbar__brand .brand-logo__s,
+.topbar__brand .brand-logo__r {
+  transition: translate 0.4s var(--ease-expo);
+}
+
+.topbar__brand:hover .brand-logo__s,
+.topbar__brand:focus-visible .brand-logo__s {
+  translate: -16px 0;
+}
+
+.topbar__brand:hover .brand-logo__r,
+.topbar__brand:focus-visible .brand-logo__r {
+  translate: 16px 0;
+}
+
+/* Navigation: the indicator is the sliding slab; links sit above it. */
+.topbar__nav {
   position: relative;
   display: flex;
   justify-self: end;
-  gap: 0.45rem;
   isolation: isolate;
-  margin: 0 0.75rem 0 0;
-  padding: 0;
+  margin-right: 0.5rem;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: normal;
-  text-transform: none;
+  letter-spacing: -0.01em;
 }
 
-.topbar[data-nav-layout="split"] .topbar__nav a {
+.topbar__nav a {
+  position: relative;
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: var(--topbar-control-padding);
+  padding-inline: var(--topbar-link-pad);
   color: var(--topbar-ink);
+  transition: color 0.3s var(--ease-expo);
 }
 
-.topbar[data-nav-layout="split"] .topbar__nav a::after {
-  display: none;
+.topbar__nav a[data-dock-highlight],
+html:not(.js) .topbar__nav a:hover,
+html:not(.js) .topbar__nav a:focus-visible {
+  color: var(--topbar-slab-ink);
 }
 
-.topbar[data-nav-layout="split"] .topbar__nav a[data-dock-highlight],
-.topbar[data-nav-layout="split"] .topbar__nav a[aria-current="location"],
-html:not(.js) .topbar[data-nav-layout="split"] .topbar__nav a:hover {
-  background: var(--topbar-highlight-bg);
-  color: var(--topbar-highlight-ink);
+html:not(.js) .topbar__nav a:hover,
+html:not(.js) .topbar__nav a:focus-visible {
+  background: var(--topbar-slab);
 }
 
-/* With JS the highlight follows hover/focus, so the active link yields to it. */
-html.js .topbar[data-nav-layout="split"] .topbar__nav a[aria-current="location"]:not([data-dock-highlight]) {
+.topbar__indicator {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  background: var(--topbar-slab);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--topbar-slide), width var(--topbar-slide), opacity 0.2s;
+}
+
+/* Tools: a quiet theme toggle and the permanent Index slab. */
+.topbar__appearance {
+  display: flex;
+}
+
+.topbar__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Hover swaps instantly: fading the icon and slab colours across each other read as a flicker. */
+.topbar__tool--theme {
+  padding-inline: var(--topbar-link-pad);
   background: transparent;
   color: var(--topbar-ink);
 }
 
-.topbar[data-nav-layout="split"] .topbar__indicator {
-  position: absolute;
-  left: 0;
-  top: -5px;
-  height: 3px;
-  width: 0;
-  background: var(--topbar-highlight-bg);
-  opacity: 0;
-  transition: transform 0.5s var(--ease-expo), width 0.5s var(--ease-expo), opacity 0.2s;
-  pointer-events: none;
+.topbar__tool--theme:hover,
+.topbar__tool--theme:focus-visible {
+  background: var(--topbar-slab);
+  color: var(--topbar-slab-ink);
 }
 
-.topbar__word {
-  position: relative;
-  display: block;
-  height: 1.3em;
-  overflow: hidden;
-  line-height: 1.3;
+.topbar__theme-icon {
+  display: inline-grid;
+  place-items: center;
 }
 
-.topbar__word-front, .topbar__word-back {
-  display: block;
-  transition: transform 0.4s var(--ease-expo);
+.topbar__theme-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
-.topbar__word-back {
-  position: absolute;
-  inset: 0;
-  transform: translateY(110%) rotate(4deg);
-}
-
-.topbar__nav a:hover .topbar__word-front, .topbar__nav a:focus-visible .topbar__word-front {
-  transform: translateY(-110%) rotate(-4deg);
-}
-
-.topbar__nav a:hover .topbar__word-back, .topbar__nav a:focus-visible .topbar__word-back {
-  transform: translateY(0) rotate(0);
-}
-
-/* Tools: flat tiles for the theme switch and the index trigger. */
-.topbar[data-nav-layout="split"] .topbar__appearance {
-  display: flex;
-  justify-self: end;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  gap: 0;
-}
-
-.topbar[data-nav-layout="split"] .topbar__tool {
-  min-width: 0;
-  min-height: var(--topbar-control-size);
-  margin: 0;
-  padding: var(--topbar-control-padding);
-  border: 0;
-  border-radius: 0;
-  background: var(--topbar-tool-bg);
-  color: var(--topbar-tool-ink);
-  box-shadow: none;
-  font-size: 0.85rem;
-  line-height: 1.3;
-}
-
-.topbar[data-nav-layout="split"] .topbar__tool:hover,
-.topbar[data-nav-layout="split"] .topbar__tool:focus-visible {
-  background: var(--topbar-tool-bg-hover);
-  color: var(--topbar-tool-ink-hover);
-}
-
-.topbar[data-nav-layout="split"] .topbar__tool--theme {
-  width: var(--topbar-control-size);
-  padding-inline: 0;
-}
-
-.topbar[data-nav-layout="split"] .topbar__index-tile {
-  gap: 0.65rem;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: normal;
-  text-transform: none;
+/* Index (mobile/tablet only): a glyph slab that bleeds to the viewport edge. */
+.topbar__index-tile {
+  margin-right: calc(-1 * var(--topbar-edge));
+  padding-inline: var(--topbar-link-pad) var(--topbar-edge);
+  background: var(--topbar-slab);
+  color: var(--topbar-slab-ink);
 }
 
 .topbar__index-glyph {
   transition: rotate 0.45s var(--ease-expo);
 }
 
-.topbar__index-tile:hover .topbar__index-glyph, html.index-open .topbar__index-glyph {
+.topbar__index-tile:hover .topbar__index-glyph,
+html.index-open .topbar__index-glyph {
   rotate: 90deg;
 }
 
-.topbar__tool-arrow {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1;
-  transition: translate 0.35s var(--ease-expo);
-}
-
-.topbar__index-tile:hover .topbar__tool-arrow {
-  translate: 2px -2px;
-}
-
-/* Scroll progress thickens the bottom border from left to right. */
-.topbar[data-nav-layout="split"] .scroll-progress {
+/* Page progress thickens the bottom rule from left to right (set by scroll-experience.ts). */
+.scroll-progress {
+  position: absolute;
   left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
+  bottom: -1px;
   width: 100%;
+  height: 3px;
   background: var(--topbar-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Desktop shows every nav link, so the index stays on Ctrl/⌘K only. */
+@media (min-width: 64rem) {
+  .topbar__index-tile {
+    display: none;
+  }
+
+  /* Equal side columns keep the nav centred on the viewport. */
+  .topbar__inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .topbar__nav {
+    justify-self: center;
+    margin-right: 0;
+  }
+
+  .topbar__appearance {
+    justify-self: end;
+  }
+
+  /* The theme toggle is the last control here, so its slab bleeds to the edge
+     and the icon sits as far from the edge as the logo does. */
+  .topbar__tool--theme {
+    margin-right: calc(-1 * var(--topbar-edge));
+    padding-right: var(--topbar-edge);
+  }
 }
 
 @media (max-width: 63.99rem) {
-
-  .topbar[data-nav-layout="split"] .topbar__inner {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-  }
-
-  .topbar[data-nav-layout="split"] .topbar__nav {
-    display: none;
+  .topbar__nav {
+    margin-right: 0.25rem;
+    font-size: 0.9rem;
   }
 }
 
 @media (max-width: 47.99rem) {
-
   :root {
     --header-height: 4rem; /* 64px */
   }
 
-  .topbar[data-nav-layout="split"] .topbar__index-tile .topbar__tool-label, .topbar__tool-arrow {
+  .topbar {
+    --topbar-logo-height: 2rem;
+  }
+
+  .topbar__nav {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-  .topbar *, .topbar__nav a {
+  .topbar,
+  .topbar * {
     animation: none !important;
     transition: none !important;
-    translate: none !important;
   }
 }

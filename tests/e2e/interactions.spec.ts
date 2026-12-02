@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { cv, isSectionEnabled, uiText } from '../helpers/cv'
-import { goToSection, waitForScrollReady } from './scroll-helpers'
+import { goToSection, openIndex, waitForScrollReady } from './scroll-helpers'
 
 const enabledSectionIds = cv.sections.filter(section => section.enabled).map(section => section.id)
 const sectionAfterSkills = enabledSectionIds[enabledSectionIds.indexOf('skills') + 1]
@@ -10,7 +10,7 @@ test.describe('section interactions', () => {
     await page.goto('./')
     await waitForScrollReady(page)
 
-    await page.locator('[data-index-open]').click()
+    await openIndex(page)
     const dialog = page.locator('#indexDialog')
     await expect(dialog).toBeVisible()
 
@@ -26,14 +26,15 @@ test.describe('section interactions', () => {
     await waitForScrollReady(page)
     const trigger = page.locator('[data-index-open]')
     const dialog = page.locator('#indexDialog')
-    await trigger.click()
+    await openIndex(page)
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await page.keyboard.press('Escape')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(dialog).toHaveAttribute('data-menu-state', 'closed')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-    await expect(trigger).toBeFocused()
+    if (await trigger.isVisible())
+      await expect(trigger).toBeFocused()
 
     await page.keyboard.press('ControlOrMeta+k')
     await expect(dialog).toBeVisible()

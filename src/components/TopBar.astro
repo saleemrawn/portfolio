@@ -16,32 +16,25 @@ const navigation = sectionLinks.filter(link => link.nav)
 
     <nav class="topbar__nav" aria-label={text('site.navigation')} data-dock-nav>
       <span class="topbar__indicator" data-dock-indicator aria-hidden="true"></span>
-      {
-        navigation.map(link => (
-          <a href={`#${link.id}`} data-dock-link>
-            <span class="topbar__word"><span class="topbar__word-front">{link.label}</span><span class="topbar__word-back" aria-hidden="true">{link.label}</span></span>
-          </a>
-        ))
-      }
+      {navigation.map(link => <a href={`#${link.id}`} data-dock-link>{link.label}</a>)}
     </nav>
+
     {site.features.themeSwitch && <div class="topbar__tools topbar__appearance"><ThemeSwitch /></div>}
 
-      {site.features.commandPalette && (
-<button
-  class="topbar__tool topbar__tool--index topbar__index-tile"
-  type="button"
-  aria-haspopup="dialog"
-  aria-controls="indexDialog"
-  aria-label={text('site.openIndex')}
-  data-index-open
->
+    {site.features.commandPalette && (
+      <button
+        class="topbar__tool topbar__tool--index topbar__index-tile"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="indexDialog"
+        aria-label={text('site.openIndex')}
+        data-index-open
+      >
         <span class="topbar__index-glyph" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </span>
-        <span class="topbar__tool-label">{text('site.index')}</span>
-        <span class="topbar__tool-arrow" aria-hidden="true">↗</span>
       </button>
-)}
+    )}
   </div>
 
   <noscript><nav class="topbar__fallback shell" aria-label={text('site.sectionIndex')}>{sectionLinks.map(link => <a href={`#${link.id}`}>{link.label}</a>)}</nav></noscript>

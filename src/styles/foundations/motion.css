@@ -167,15 +167,6 @@ html[data-theme-transition] #main {
   }
 }
 
-@keyframes scroll-progress {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
 
 @keyframes drift-up {
   from {

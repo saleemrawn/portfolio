@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 import { cv } from '../helpers/cv'
-import { goToSection, waitForScrollReady } from './scroll-helpers'
+import { goToSection, openIndex, waitForScrollReady } from './scroll-helpers'
 
 async function pointAt(page: Page, control: Locator): Promise<{ x: number, y: number }> {
   await expect(control).toBeInViewport()
@@ -50,7 +50,7 @@ test.describe('floating navigation and cursor', () => {
     await waitForScrollReady(page)
     const trigger = page.locator('[data-index-open]')
     const dialog = page.locator('#indexDialog')
-    await trigger.click()
+    await openIndex(page)
     await expect(dialog).toHaveAttribute('data-menu-state', 'open')
 
     await page.keyboard.press('Escape')
@@ -90,17 +90,16 @@ test.describe('floating navigation and cursor', () => {
     await page.mouse.move(400, 220)
     await expect(page.locator('html')).toHaveClass(/\bcursor-enabled\b/)
 
-    for (const selector of ['.topbar__nav a[href="#about"]', '[data-index-open]', '#themeSwitch'])
+    for (const selector of ['.topbar__nav a[href="#about"]', '#themeSwitch'])
       await assertCursorAboveChrome(page, page.locator(selector))
 
     const theme = await pointAt(page, page.locator('#themeSwitch'))
     await page.mouse.click(theme.x, theme.y)
     await expect(page.locator('html')).toHaveClass(/\bdark\b/)
     await expect(page.locator('#themeSwitch')).toHaveAttribute('aria-pressed', 'true')
-    await assertCursorAboveChrome(page, page.locator('[data-index-open]'))
+    await assertCursorAboveChrome(page, page.locator('.topbar__nav a[href="#about"]'))
 
-    const index = await pointAt(page, page.locator('[data-index-open]'))
-    await page.mouse.click(index.x, index.y)
+    await openIndex(page)
     await expect(page.locator('#indexDialog')).toBeVisible()
     await expect(page.locator('html')).not.toHaveClass(/\bcursor-enabled\b/)
     await expect(page.locator('.cursor')).not.toHaveClass(/\bis-visible\b/)
@@ -126,7 +125,10 @@ test.describe('floating navigation and cursor', () => {
     expect(box!.x).toBe(0)
     expect(box!.y).toBe(0)
     expect(Math.abs(box!.width - page.viewportSize()!.width)).toBeLessThan(1)
-    await expect(page.locator('[data-index-open]')).toBeInViewport()
+    if (isMobile)
+      await expect(page.locator('[data-index-open]')).toBeInViewport()
+    else
+      await expect(page.locator('[data-index-open]')).toBeHidden()
 
     if (!isMobile) {
       const active = page.locator('.topbar__nav [aria-current="location"]')

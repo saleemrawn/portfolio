@@ -5,7 +5,8 @@ let initialized = false
 
 /**
  * Full-screen plate index. Native <dialog> gives focus trapping and Escape
- * handling; closing restores focus to the button that opened it.
+ * handling; closing restores focus to the button that opened it, or to the
+ * previously focused element when that button is hidden.
  */
 export function initIndexDialog(): void {
   if (initialized)
@@ -22,6 +23,16 @@ export function initIndexDialog(): void {
   const triggers = [
     ...document.querySelectorAll<HTMLElement>('[data-index-open]'),
   ]
+  // The header trigger is hidden on desktop, where Ctrl/⌘K opens the index;
+  // closing then returns focus to wherever the reader was.
+  const focusReturnTarget = (trigger: HTMLElement): HTMLElement | null => {
+    if (trigger.checkVisibility())
+      return trigger
+    const active = document.activeElement
+    return active instanceof HTMLElement && !dialog.contains(active)
+      ? active
+      : lastTrigger
+  }
   const paintTriggers = (open: boolean) => {
     for (const trigger of triggers)
       trigger.setAttribute('aria-expanded', String(open))
@@ -32,7 +43,7 @@ export function initIndexDialog(): void {
       return
     const reopening = dialog.open
     animation?.kill()
-    lastTrigger = trigger
+    lastTrigger = focusReturnTarget(trigger)
     if (!dialog.open)
       dialog.showModal()
     document.documentElement.classList.add('index-open')
