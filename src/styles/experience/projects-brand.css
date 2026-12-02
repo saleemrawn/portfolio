@@ -1,0 +1,134 @@
+/* Projects brand plate: black ground with brand-yellow ink in both colour
+   modes, set in Space Grotesk (mono text stays mono). Mono meta labels are
+   white, as in About; numbers stay yellow. Controls are flat yellow tiles
+   that turn white on hover. Unlayered, so it overrides the layered tone-*
+   classes and the palette accents. */
+#projects {
+  --bg: var(--brand-black);
+  --bg-2: var(--brand-black);
+  --panel: var(--brand-black);
+  --panel-2: var(--brand-black);
+  --fg: var(--brand-yellow);
+  --fg-2: var(--brand-yellow);
+  --fg-3: var(--brand-yellow);
+  --accent: var(--brand-yellow);
+  --accent-text: var(--brand-yellow);
+  --accent-lit: var(--brand-yellow);
+  --on-accent: var(--brand-black);
+  --line: color-mix(in srgb, var(--brand-yellow) 30%, transparent);
+  --line-soft: color-mix(in srgb, var(--brand-yellow) 16%, transparent);
+  --focus: var(--brand-yellow);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --brand-tracking: -0.035em;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#projects .plate-head__title {
+  font-weight: 700;
+  line-height: 1; /* room for descenders under overflow: clip */
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+#projects .kicker {
+  color: #fff;
+}
+
+#projects .kicker::before {
+  background: currentColor;
+}
+
+/* Project titles take the hero's bold. Space Grotesk has no italic, so the
+   alternating serif-italic titles become upright too. */
+#projects .project__title,
+#projects .project--flip .project__title {
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+/* Mono meta labels are white, as About's kicker and fact labels. */
+#projects .project__case,
+#projects .project__media-label,
+#projects .project-index__status,
+#projects .project-index__head .mono,
+#projects .project-exhibition__bar,
+#projects .project-exhibition__position,
+#projects .project-exhibition__divider,
+#projects .project__repo {
+  color: #fff;
+}
+
+/* .arrow-link aligns to the baseline, which leaves the icon and label riding
+   high beside the button; centre them in the button-height row instead. */
+#projects .project__repo {
+  align-items: center;
+}
+
+#projects .project__repo:hover {
+  color: var(--brand-yellow);
+}
+
+/* Status stamp: a flat tile, not a rotated rubber stamp. */
+#projects .project__head .stamp {
+  transform: none;
+  border: 0;
+}
+
+#projects .project__head .stamp--solid .status-dot {
+  background: var(--brand-black);
+}
+
+#projects .project__head .project__stamp-archive {
+  border: 1px solid #fff;
+  color: #fff;
+}
+
+#projects .project__stamp-archive .status-dot {
+  background: #fff;
+}
+
+/* Give the secondary Source link clear air from the primary button. */
+#projects .project__footer {
+  column-gap: 2rem;
+}
+
+/* Buttons: flat yellow tiles that turn white, as the header tools. */
+#projects .project__footer .btn {
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#projects .project__footer .btn,
+#projects .project__footer .btn:hover,
+#projects .project__footer .btn:active {
+  box-shadow: none;
+  transform: none;
+}
+
+#projects .project__footer .btn--solid {
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+}
+
+#projects .project__footer .btn:hover {
+  background: #fff;
+  color: var(--brand-black);
+}
+
+/* Artwork sits flat on black: no tinted glow, no offset plate (a translucent
+   yellow block reads as olive and runs under the figure label). */
+#projects .project__media--contain .project__image {
+  filter: none;
+}
+
+#projects .project__media-shadow {
+  display: none;
+}
