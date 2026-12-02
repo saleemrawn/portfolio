@@ -1049,13 +1049,6 @@
             "Website"
           ]
         },
-        "contact.channels": {
-          "type": "string",
-          "description": "Interface copy: contact.channels. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "channels"
-          ]
-        },
         "contact.copied": {
           "type": "string",
           "description": "Interface copy: contact.copied. Keep any {placeholder} tokens intact.",
@@ -1082,13 +1075,6 @@
           "description": "Interface copy: contact.copyManually. Keep any {placeholder} tokens intact.",
           "examples": [
             "Copy manually"
-          ]
-        },
-        "contact.details": {
-          "type": "string",
-          "description": "Interface copy: contact.details. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Contact details"
           ]
         },
         "contact.elsewhere": {
@@ -1138,27 +1124,6 @@
           "description": "Interface copy: contact.statementMiddle. Keep any {placeholder} tokens intact.",
           "examples": [
             "something"
-          ]
-        },
-        "contact.status": {
-          "type": "string",
-          "description": "Interface copy: contact.status. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Open to conversation"
-          ]
-        },
-        "contact.statusLabel": {
-          "type": "string",
-          "description": "Interface copy: contact.statusLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Status"
-          ]
-        },
-        "contact.statusNote": {
-          "type": "string",
-          "description": "Interface copy: contact.statusNote. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Thoughtful projects and good collaborators are always welcome."
           ]
         },
         "cursor.drag": {

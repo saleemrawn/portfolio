@@ -4,11 +4,14 @@ import { section, text } from '@/data/site'
 interface Props {
   id: string
   className?: string
+  /** Show the closing "index / label ── continue" progress row. */
+  showEnd?: boolean
 }
 
 const {
   id,
   className,
+  showEnd = true,
 } = Astro.props
 const config = section(id)
 const { index, title, label, kicker, tone } = config
@@ -58,9 +61,11 @@ const toneClass = {
   <div class="plate-body shell">
     <slot />
   </div>
-  <div class="plate__end shell" aria-hidden="true">
-    <span>{index} / {label}</span>
-    <span class="plate__end-rule"><span data-section-line></span></span>
-    <span>{text('section.continue')}</span>
-  </div>
+  {showEnd && (
+    <div class="plate__end shell" aria-hidden="true">
+      <span>{index} / {label}</span>
+      <span class="plate__end-rule"><span data-section-line></span></span>
+      <span>{text('section.continue')}</span>
+    </div>
+  )}
 </section>

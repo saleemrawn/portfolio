@@ -297,17 +297,20 @@ function initMaterialTimelines(main: HTMLElement): void {
 function initContactTimeline(main: HTMLElement): void {
   const contact = main.querySelector('#contact')
   if (contact) {
-    gsap.fromTo(contact.querySelectorAll('[data-contact-line]'), { yPercent: 35 }, {
-      yPercent: 0,
-      stagger: 0.12,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '.contact__statement',
-        start: 'top 90%',
-        end: 'top 40%',
-        scrub: 0.7,
-      },
-    })
+    const statementLines = contact.querySelectorAll('[data-contact-line]')
+    if (statementLines.length > 0) {
+      gsap.fromTo(statementLines, { yPercent: 35 }, {
+        yPercent: 0,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.contact__statement',
+          start: 'top 90%',
+          end: 'top 40%',
+          scrub: 0.7,
+        },
+      })
+    }
     gsap.fromTo(contact.querySelectorAll('.contact__profile-list li'), { x: -24 }, {
       x: 0,
       stagger: 0.08,

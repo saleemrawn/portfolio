@@ -61,22 +61,15 @@
 }
 
 /* .display sets Anton 400 uppercase; give these the hero's bold instead. */
-#contact .contact__place,
 #contact .contact__profile-name {
   font-weight: 700;
   letter-spacing: var(--brand-tracking);
   text-transform: none;
 }
 
-#contact .contact__email,
-#contact .contact__status {
+#contact .contact__email {
   font-weight: 700;
   letter-spacing: var(--brand-tracking);
-}
-
-#contact .contact__status .status-dot {
-  background: var(--contact-ink);
-  box-shadow: none;
 }
 
 /* Copy: flat tile that turns white on hover, as the header tools. */
@@ -94,9 +87,4 @@
 #contact .contact__copy:hover {
   background: #fff;
   color: var(--brand-black);
-}
-
-/* Pinned like About's: a dark-mode rule would otherwise paint it white. */
-#contact .plate__end-rule > span {
-  background: var(--contact-ink);
 }

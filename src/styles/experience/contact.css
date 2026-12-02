@@ -4,8 +4,10 @@
   letter-spacing: -0.035em;
 }
 
+/* Inline-block keeps the lines on one row while still taking the scrub's
+   transform. */
 [data-contact-line] {
-  display: block;
+  display: inline-block;
 }
 
 .contact__outline {
@@ -18,6 +20,13 @@
   padding-top: 1.5rem;
 }
 
+/* With no statement above it, the section head's rule already divides it. */
+.contact__direct:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .contact__email {
   letter-spacing: -0.035em;
   border-bottom-width: 1px;
@@ -27,39 +36,6 @@
   border-width: 1px;
   min-height: 2.75rem;
   padding-inline: 0.9rem;
-}
-
-.contact__aside {
-  gap: 1.75rem;
-}
-
-.contact__panel {
-  background: transparent;
-  color: var(--fg);
-  border: 0;
-  box-shadow: none;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--line);
-}
-
-.contact__panel .meta,
-.contact__clock-line .meta,
-.contact__clock,
-.contact__status-note {
-  color: var(--fg);
-}
-
-.contact__place {
-  font-size: clamp(1.8rem, 3vw, 3rem);
-  line-height: 1;
-}
-
-.contact__clock-line {
-  border-top: 0;
-}
-
-.contact__year {
-  display: none;
 }
 
 .contact__profiles {

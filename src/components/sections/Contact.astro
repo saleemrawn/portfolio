@@ -3,34 +3,31 @@ import Section from '@/components/Section.astro'
 import Arrow from '@/components/ui/Arrow.astro'
 import Icon from '@/components/ui/Icon.astro'
 import { cv } from '@/data/cv'
-import { site, text } from '@/data/site'
+import { text } from '@/data/site'
 
-const { email, phone, profiles, location } = cv.basics
-const locationText = [
-...new Set([
-location?.address,
-location?.city,
-location?.region,
-location?.postalCode,
-location?.countryCode,
-].filter(Boolean)),
-].join(', ')
-const year = new Date().getFullYear()
+const { email, phone, profiles } = cv.basics
 const intro = text('contact.intro')
 const note = text('contact.note')
-const statusNote = text('contact.statusNote')
+// Empty lines are skipped; the rest are joined by a space onto one line.
+const outlineLineKey = 'contact.statementMiddle'
+const statementLineKeys = ['contact.statementFirst', outlineLineKey, 'contact.statementLast']
+  .filter(key => text(key))
 ---
-<Section id="contact">
+<Section id="contact" showEnd={false}>
   <div class="contact">
     <div class="contact__main">
-      <div class="contact__statement-wrap" data-scroll>
-        {intro && <p class="kicker">{intro}</p>}
-        <p class="contact__statement display">
-          <span data-contact-line>{text('contact.statementFirst')}</span>
-          <span class="contact__outline" data-contact-line>{text('contact.statementMiddle')}</span>
-          <span data-contact-line>{text('contact.statementLast')}</span>
-        </p>
-      </div>
+      {(intro || statementLineKeys.length > 0) && (
+        <div class="contact__statement-wrap" data-scroll>
+          {intro && <p class="kicker">{intro}</p>}
+          {statementLineKeys.length > 0 && (
+            <p class="contact__statement display">
+              {statementLineKeys.map((key, index) => (
+                <>{index > 0 && ' '}<span class:list={{ contact__outline: key === outlineLineKey }} data-contact-line>{text(key)}</span></>
+              ))}
+            </p>
+          )}
+        </div>
+      )}
 
       {
         email && (
@@ -61,29 +58,6 @@ const statusNote = text('contact.statusNote')
 
       {note && <p class="contact__note" data-scroll>{note}</p>}
     </div>
-
-    <aside class="contact__aside" aria-label={text('contact.details')}>
-      <div class="contact__panel" data-scroll="right">
-        <span class="meta">{text('common.location')}</span>
-        <p class="contact__place display">{locationText}</p>
-        <div class="contact__clock-line">
-          <span class="meta">{text('common.localTime')}</span>
-          <time class="contact__clock mono" data-clock data-time-zone={site.timeZone}>--:--</time>
-          <span class="meta" data-clock-zone>{site.timeZone}</span>
-        </div>
-      </div>
-
-      <div class="contact__panel" data-scroll="right">
-        <span class="meta">{text('contact.statusLabel')}</span>
-        <p class="contact__status">
-          <span class="status-dot" aria-hidden="true" />
-          {text('contact.status')}
-        </p>
-        {statusNote && <p class="contact__status-note">{statusNote}</p>}
-      </div>
-
-      <span class="contact__year display" aria-hidden="true">{year}</span>
-    </aside>
   </div>
 
   {
@@ -91,7 +65,6 @@ const statusNote = text('contact.statusNote')
       <div class="contact__profiles" data-scroll>
         <div class="contact__profiles-head">
           <h3 class="mono">{text('contact.elsewhere')}</h3>
-          <span class="mono">{String(profiles.length).padStart(2, '0')} {text('contact.channels')}</span>
         </div>
         <ul class="contact__profile-list">
           {profiles.map((profile, index) => (
