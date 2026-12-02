@@ -39,7 +39,7 @@ test.describe('single-file configuration', () => {
     await expect(page.locator('html')).toHaveAttribute('data-scroll-motion', String(cv.site.features.scrollMotion))
     await expect(page.locator('html')).toHaveAttribute('data-smooth-scroll-enabled', String(cv.site.features.smoothScroll))
     await expect(page.locator('html')).toHaveAttribute('data-project-exhibition-enabled', String(cv.site.features.projectExhibition))
-    await expect(page.locator('.hero__coordinates')).toContainText(cv.hero.location)
+    await expect(page.locator('.hero__type')).toContainText(cv.hero.location)
     await expect(page.locator('[data-project]')).toHaveCount(cv.projects.length)
     await expect(page.locator('[data-skill-item]')).toHaveCount(cv.skills.length)
     const copy = JSON.parse((await page.locator('#ui-copy').textContent())!)

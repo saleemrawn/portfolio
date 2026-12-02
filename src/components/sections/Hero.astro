@@ -2,57 +2,92 @@
 import Arrow from '@/components/ui/Arrow.astro'
 import { cv } from '@/data/cv'
 import { allSections, section, text } from '@/data/site'
+import { heroLineWidth, isWideCharacter } from '@/utils/hero-type'
 import { seededRandom } from '@/utils/seed'
 
+/**
+ * Tracking in ems: tight on large screens, looser on small ones. Shared with hero.css through
+ * custom properties; lines are fitted with the looser value so neither setting can overflow.
+ */
+const TRACKING = -0.035
+const TRACKING_COMPACT = -0.01
 const { name } = cv.basics
 const hero = cv.hero
 const settings = section('top')
+const mixed = hero.typography.mixed
 const lines = hero.nameLines.length
   ? hero.nameLines
   : name.trim().split(/\s+|(?<=[a-z])(?=[A-Z])/)
+/** Lines set under the name at the same size: role, then location. */
+const taglines = [hero.role, hero.location].map(line => line.trim()).filter(Boolean)
+
+// Mixed mode keeps the original condensed letter cells so remixed glyphs never shift the layout.
 function letterWidth(letter: string) {
-  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Extended_Pictographic}\u3000-\u303f\uff00-\uffef]/u.test(letter))
+  if (isWideCharacter(letter))
     return 1
-  return letter === ' '
-    ? 0.25
-    : 'MW'.includes(letter.toUpperCase())
-      ? 0.76
-      : 'IL'.includes(letter.toUpperCase())
-        ? 0.44
-        : 0.61
+  if (letter === ' ')
+    return 0.25
+  if ('MW'.includes(letter.toUpperCase()))
+    return 0.76
+  return 'IL'.includes(letter.toUpperCase())
+? 0.44
+: 0.61
 }
-const nameUnits = Math.max(...lines.map(line => [...line].reduce((total, letter) => total + letterWidth(letter), 0)), 1)
 const random = seededRandom(hero.typography.seed)
+function toCells(line: string) {
+  return [...line].map((letter, index) => ({
+letter,
+index,
+width: letterWidth(letter),
+variant: Math.floor(random() * 4),
+}))
+}
+const mixedLetters = mixed
+? lines.map(toCells)
+: []
+const nameWidths = mixed
+  ? mixedLetters.map(letters => letters.reduce((total, { width }) => total + width, 0))
+  : lines.map(line => heroLineWidth(line, TRACKING_COMPACT))
+const taglineWidths = taglines.map(line => heroLineWidth(line, TRACKING_COMPACT))
+const lineCount = lines.length + taglines.length
+const nameUnits = Math.max(...nameWidths, ...taglineWidths, 1)
+
+/** Scroll parallax hooks: the first line drifts one way, the final line the other. */
+const lastIndex = lineCount - 1
+function heroWord(index: number) {
+  if (index === 0)
+    return 'first'
+  return index === lastIndex
+? 'last'
+: undefined
+}
 const next = allSections[allSections.findIndex(item => item.id === 'top') + 1]
 ---
 <section id="top" class="hero" aria-labelledby="hero-title" data-scroll-section data-section-index={settings.index} data-section-label={settings.label}>
   <div class="hero__pin">
-    <div class="hero__coordinates shell">
-      <span>{hero.location}</span>
-      <span class="hero__local"><span class="hero__availability" aria-hidden="true"></span>{hero.availability}</span>
-    </div>
-    <div class="hero__layout shell" style={`--name-lines: ${lines.length}; --name-units: ${nameUnits}`}>
+    <div class="hero__layout shell" style={`--name-lines: ${lineCount}; --name-units: ${nameUnits}; --hero-tracking: ${TRACKING}em; --hero-tracking-compact: ${TRACKING_COMPACT}em`}>
       <div class="hero__type">
-        <h1 id="hero-title" class="hero__name" aria-label={name} data-type-mix data-type-seed={hero.typography.seed} data-type-mixed={String(hero.typography.mixed)} data-type-shuffle={String(hero.typography.shuffle)}>
-          {lines.map((line, lineIndex) => (
-            <span
-              class:list={['hero__line', lineIndex > 0 && 'hero__name-tail']}
-              data-hero-word={lineIndex === 0
-? 'first'
-: 'last'}
-              aria-hidden="true"
-            >
-              {[...line].map((letter, index) => {
-                const variant = hero.typography.mixed
-? Math.floor(random() * 4)
-: 0
-                const width = letterWidth(letter)
-                return <span class="hero__letter" data-hero-letter style={`--letter-index: ${index}; --letter-width: ${width}em`}><span class="hero__glyph" data-type-glyph data-type-variant={variant}>{letter}</span></span>
-              })}
-            </span>
-          ))}
+        <h1 id="hero-title" class="hero__name" aria-label={name} data-type-mix data-type-seed={hero.typography.seed} data-type-mixed={String(mixed)} data-type-shuffle={String(hero.typography.shuffle)}>
+          {mixed
+            ? mixedLetters.map((letters, lineIndex) => (
+                <span class:list={['hero__line hero__line--cells', lineIndex > 0 && 'hero__name-tail']} data-hero-word={heroWord(lineIndex)} aria-hidden="true">
+                  {letters.map(({ letter, index, width, variant }) => <span class="hero__letter" data-hero-letter style={`--letter-index: ${index}; --letter-width: ${width}em`}><span class="hero__glyph" data-type-glyph data-type-variant={variant}>{letter}</span></span>)}
+                </span>
+              ))
+            : lines.map((line, lineIndex) => (
+                <span class="hero__line" data-hero-word={heroWord(lineIndex)} aria-hidden="true">
+                  {line.split(/\s+/).map((word, index) => <>{index > 0 && ' '}<span class="hero__word" data-hero-letter>{word}</span></>)}
+                </span>
+              ))}
         </h1>
-        {hero.typography.mixed && hero.typography.shuffle && <button class="hero__remix" type="button" data-type-remix><span class="hero__remix-mark" aria-hidden="true">↔</span>{text('hero.reroll')}</button>}
+        {taglines.map((line, taglineIndex) => (
+          <p class="hero__tagline">
+            <span class="hero__line" data-hero-word={heroWord(lines.length + taglineIndex)}>
+              {line.split(/\s+/).map((word, index) => <>{index > 0 && ' '}<span class="hero__word" data-hero-letter>{word}</span></>)}
+            </span>
+          </p>
+        ))}
+        {mixed && hero.typography.shuffle && <button class="hero__remix" type="button" data-type-remix><span class="hero__remix-mark" aria-hidden="true">↔</span>{text('hero.reroll')}</button>}
       </div>
     </div>
     <div class="hero__foot shell">

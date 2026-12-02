@@ -104,7 +104,6 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
       xPercent: desktop ? 5 : 2,
       ease: 'none',
     }, 0)
-    .to(hero.querySelector('.hero__coordinates'), { y: -10, ease: 'none' }, 0)
 }
 
 function initAboutTimeline(main: HTMLElement): void {

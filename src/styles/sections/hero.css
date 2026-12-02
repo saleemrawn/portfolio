@@ -1,8 +1,18 @@
+/* Brand block: continues the yellow header bar; inverted to black/yellow in dark mode. */
 .hero {
+  --hero-bg: var(--brand-yellow);
+  --hero-ink: var(--brand-black);
+  --focus: var(--hero-ink);
   position: relative;
   z-index: 1;
-  background: var(--bg);
-  border-bottom: 1px solid var(--fg);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-bottom: 1px solid var(--hero-ink);
+}
+
+:global(:root.dark) .hero {
+  --hero-bg: var(--brand-black);
+  --hero-ink: var(--brand-yellow);
 }
 
 .hero__pin {
@@ -13,32 +23,11 @@
   padding-top: 1.1rem;
 }
 
-.hero__coordinates {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  font-size: .75rem;
-  color: var(--fg-2);
-}
-
-.hero__local {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-}
-
-.hero__availability {
-  width: .4rem;
-  height: .4rem;
-  background: var(--accent-text);
-}
-
 .hero__layout {
   position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0,3.4fr) minmax(13rem,1fr);
+  grid-template-columns: minmax(0,1fr);
   align-items: center;
   gap: clamp(1.5rem,4vw,4rem);
   min-height: 0;
@@ -53,24 +42,44 @@
   container-type: inline-size;
 }
 
-.hero__name {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
+/* Role and location share the name's size and fill so all lines read as one block. */
+.hero__name,
+.hero__tagline {
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: min(calc(43svh / var(--name-lines)),calc(94cqw / var(--name-units)),19rem);
-  line-height: 1.04;
-  letter-spacing: -.05em;
+  line-height: .98;
+  letter-spacing: var(--hero-tracking);
+  color: var(--hero-ink);
   pointer-events: none;
 }
 
+/* Mixed mode keeps the condensed uppercase cut its fixed letter cells are sized for. */
+.hero__name[data-type-mixed="true"] {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+
 .hero__line {
-  display: flex;
+  display: block;
   white-space: nowrap;
   width: max-content;
 }
 
+.hero__line--cells {
+  display: flex;
+}
+
 .hero__name-tail {
   margin-left: 4%;
+}
+
+.hero__word {
+  display: inline-block;
+  transform-origin: center 70%;
 }
 
 .hero__letter {
@@ -107,7 +116,7 @@
 .hero__glyph[data-type-variant="3"] {
   font-family: var(--font-display);
   color: transparent;
-  -webkit-text-stroke: 1.4px var(--fg);
+  -webkit-text-stroke: 1.4px var(--hero-ink);
 }
 
 .hero__remix {
@@ -121,17 +130,17 @@
   border: 0;
   padding: .35rem 0;
   background: transparent;
-  color: var(--fg-2);
+  color: var(--hero-ink);
   font-size: .68rem;
 }
 
 .hero__remix-mark {
-  color: var(--accent-text);
+  color: var(--hero-ink);
   font-size: 1.4rem;
 }
 
 .hero__remix:hover {
-  color: var(--accent-text);
+  text-decoration: underline;
 }
 
 .hero__foot {
@@ -140,7 +149,7 @@
   align-items: center;
   gap: 1rem;
   padding-block: .6rem;
-  color: var(--fg-2);
+  color: var(--hero-ink);
 }
 
 .hero__scroll {
@@ -157,7 +166,7 @@
   display: block;
   width: 2rem;
   height: 1px;
-  background: var(--accent);
+  background: currentColor;
 }
 
 :global(html:not(.js)) .hero__remix {
@@ -177,15 +186,24 @@
   }
 }
 
+/* Desktop: the type block sits at the foot of the window, just above the scroll label. */
+@media (min-width:64rem) {
+
+  .hero__layout {
+    align-items: end;
+    padding-bottom: 2.5rem; /* 40px */
+  }
+}
+
 @media (max-width:63.99rem) {
 
   .hero__layout {
-    grid-template-columns: minmax(0,2.8fr) minmax(11rem,1fr);
     min-height: 31rem;
     gap: 1.4rem;
   }
 
-  .hero__name {
+  .hero__name,
+  .hero__tagline {
     font-size: min(calc(43svh / var(--name-lines)),calc(93cqw / var(--name-units)));
   }
 
@@ -195,14 +213,6 @@
 
   .hero__pin {
     padding-top: .85rem;
-  }
-
-  .hero__coordinates {
-    font-size: .65rem;
-  }
-
-  .hero__local {
-    display: none;
   }
 
   .hero__layout {
@@ -219,9 +229,10 @@
     width: 100%;
   }
 
-  .hero__name {
+  .hero__name,
+  .hero__tagline {
     font-size: min(calc(42svh / var(--name-lines)),calc(95cqw / var(--name-units)));
-    line-height: 1.06;
+    letter-spacing: var(--hero-tracking-compact);
   }
 
   .hero__name-tail {
@@ -239,7 +250,8 @@
 
 @media (max-height:44.99rem) and (min-width:48rem) {
 
-  .hero__name {
+  .hero__name,
+  .hero__tagline {
     font-size: min(14rem,calc(93cqw / var(--name-units)));
   }
 }
