@@ -1,0 +1,100 @@
+/* Experience brand plate: paper ground with black ink in both colour modes,
+   set in Space Grotesk (mono text stays mono). Brand yellow is only ever a
+   fill here, never text on paper: it marks the current role's year and the
+   record toggle. Unlayered, so it overrides the layered tone-* classes and
+   the palette accents. */
+#experience {
+  --paper: #f7f7f2;
+  --paper-ink-2: #5c5c57; /* ~6.4:1 on paper */
+  --bg: var(--paper);
+  --bg-2: var(--paper);
+  --panel: var(--paper);
+  --panel-2: var(--paper);
+  --fg: var(--brand-black);
+  --fg-2: var(--paper-ink-2);
+  --fg-3: var(--paper-ink-2);
+  --accent: var(--brand-black);
+  --accent-text: var(--brand-black);
+  --accent-lit: var(--brand-black);
+  --on-accent: #fff;
+  --line: color-mix(in srgb, var(--brand-black) 18%, transparent);
+  --line-soft: color-mix(in srgb, var(--brand-black) 10%, transparent);
+  --focus: var(--brand-black);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --brand-tracking: -0.035em;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#experience .plate-head__title {
+  font-weight: 700;
+  line-height: 1; /* room for descenders under overflow: clip */
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+#experience .kicker::before {
+  background: currentColor;
+}
+
+/* Years and positions take the hero's bold. */
+#experience .work__year {
+  font-weight: 700;
+  letter-spacing: var(--brand-tracking);
+}
+
+#experience .work__position {
+  font-weight: 700;
+  letter-spacing: var(--brand-tracking);
+}
+
+/* Yellow means "now": the current role's year sits on a brand block. */
+#experience .work--current .work__year {
+  padding: 0.04em 0.1em 0;
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+}
+
+/* Current marker: flat black tile, as in the header tools. */
+#experience .work__current {
+  transform: none;
+  border: 0;
+  background: var(--brand-black);
+  color: #fff;
+}
+
+#experience .work__current .status-dot {
+  background: var(--brand-yellow);
+  box-shadow: none;
+}
+
+/* Record toggle: black tile, yellow on hover, as in the header. */
+#experience .expander__toggle {
+  padding: 1rem 1.5rem;
+  border: 0;
+  background: var(--brand-black);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#experience .expander__toggle-mark {
+  color: var(--brand-yellow);
+}
+
+#experience .expander__toggle:hover {
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+}
+
+#experience .expander__toggle:hover .expander__toggle-mark {
+  color: var(--brand-black);
+}
+
+#experience .work__chip {
+  border-color: color-mix(in srgb, var(--brand-black) 30%, transparent);
+}
