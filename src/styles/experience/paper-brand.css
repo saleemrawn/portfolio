@@ -1,0 +1,67 @@
+/* Paper brand plate, shared by Experience and Skills. Light mode: paper
+   ground with black ink, where brand yellow is only ever a fill, never text
+   on paper. Dark mode: the About/Projects plate, black ground with yellow
+   ink and white mono labels, where tiles invert to yellow and turn white on
+   hover. Set in Space Grotesk (mono text stays mono). The --plate-* values
+   carry the colour-mode switch; the section files read them. Unlayered, so
+   it overrides the layered tone-* classes and the palette accents. */
+#experience,
+#skills {
+  --plate-bg: #f7f7f2;
+  --plate-ink: var(--brand-black);
+  --plate-ink-2: #5c5c57; /* ~6.4:1 on paper */
+  --plate-rule: var(--brand-black);
+  --plate-tile-bg: var(--brand-black);
+  --plate-tile-ink: #fff;
+  --plate-tile-mark: var(--brand-yellow);
+  --plate-tile-hover-bg: var(--brand-yellow);
+  --plate-tile-hover-ink: var(--brand-black);
+  --bg: var(--plate-bg);
+  --bg-2: var(--plate-bg);
+  --panel: var(--plate-bg);
+  --panel-2: var(--plate-bg);
+  --fg: var(--plate-ink);
+  --fg-2: var(--plate-ink-2);
+  --fg-3: var(--plate-ink-2);
+  --accent: var(--plate-ink);
+  --accent-text: var(--plate-ink);
+  --accent-lit: var(--plate-ink);
+  --on-accent: var(--plate-tile-ink);
+  --line: color-mix(in srgb, var(--plate-rule) 18%, transparent);
+  --line-soft: color-mix(in srgb, var(--plate-rule) 10%, transparent);
+  --focus: var(--plate-ink);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --brand-tracking: -0.035em;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:root.dark #experience,
+:root.dark #skills {
+  --plate-bg: var(--brand-black);
+  --plate-ink: var(--brand-yellow);
+  --plate-ink-2: var(--brand-yellow);
+  --plate-rule: var(--brand-yellow);
+  --plate-tile-bg: var(--brand-yellow);
+  --plate-tile-ink: var(--brand-black);
+  --plate-tile-mark: var(--brand-black);
+  --plate-tile-hover-bg: #fff;
+  --plate-tile-hover-ink: var(--brand-black);
+}
+
+:is(#experience, #skills) .plate-head__title {
+  font-weight: 700;
+  line-height: 1; /* room for descenders under overflow: clip */
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+:is(#experience, #skills) .kicker::before {
+  background: currentColor;
+}
+
+/* Dark: mono meta labels are white, as About's kicker and fact labels. */
+:root.dark :is(#experience, #skills) :is(.kicker, .work__range, .work__location, .work__chip, .skills__group-count, .skill__index) {
+  color: #fff;
+}
