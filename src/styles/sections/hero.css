@@ -7,7 +7,6 @@
   z-index: 1;
   background: var(--hero-bg);
   color: var(--hero-ink);
-  border-bottom: 1px solid var(--hero-ink);
 }
 
 :global(:root.dark) .hero {
