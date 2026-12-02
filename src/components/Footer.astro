@@ -1,54 +1,13 @@
 ---
-import Icon from '@/components/ui/Icon.astro'
 import { cv } from '@/data/cv'
-import { allSections, sectionLinks, site, text } from '@/data/site'
+import { allSections, site, text } from '@/data/site'
 
-const { name, email, url, beian, profiles, location } = cv.basics
+const { name, url, beian } = cv.basics
 const year = new Date().getFullYear()
 const rights = text('footer.rights')
-const locationText = [location?.address, location?.region].filter(Boolean).join(', ')
 ---
 <footer class="footer">
   <div class="shell">
-    <div class="footer__grid">
-      <div class="footer__block">
-        <h2 class="meta">{text('footer.contact')}</h2>
-        {email && (
-          <a class="footer__email" href={`mailto:${email}`}>{email}</a>
-        )}
-        <p class="footer__muted">{locationText}</p>
-      </div>
-
-      <div class="footer__block">
-        <h2 class="meta">{text('footer.elsewhere')}</h2>
-        <ul class="footer__links">
-          {profiles.map(profile => (
-            <li>
-              <a href={profile.url} target="_blank" rel="noopener noreferrer">
-                <Icon name={profile.icon} width={13} height={13} aria-hidden="true" />
-                <span>{profile.network}</span>
-                <span class="footer__handle">@{profile.username}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="footer__block">
-        <h2 class="meta">{text('footer.index')}</h2>
-        <ul class="footer__links footer__links--index">
-          {sectionLinks.map(link => (
-            <li>
-              <a href={`#${link.id}`}>
-                <span class="footer__index" aria-hidden="true">{link.index}</span>
-                <span>{link.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
     <div class="footer__legal">
       <p class="mono">© {site.footer.copyrightStart}{site.footer.copyrightStart !== year
 ? `–${year}`
@@ -71,7 +30,15 @@ const locationText = [location?.address, location?.region].filter(Boolean).join(
         )}
       </div>
     </div>
-    {site.footer.showAttribution && <div class="footer__theme"><a href="https://github.com/MiraHikari/astro-constructivist" target="_blank" rel="noopener noreferrer">{text('site.themeCredit')} ↗</a><span>{text('site.attribution')}</span><a href={`#${allSections[0]?.id ?? 'main'}`}>{text('site.backToTop')} ↑</a></div>}
+    <div class="footer__theme">
+      {site.footer.showAttribution && (
+        <>
+          <a href="https://github.com/MiraHikari/astro-constructivist" target="_blank" rel="noopener noreferrer">{text('site.themeCredit')} ↗</a>
+          <span>{text('site.attribution')}</span>
+        </>
+      )}
+      <a class="footer__back-to-top" href={`#${allSections[0]?.id ?? 'main'}`}>{text('site.backToTop')} ↑</a>
+    </div>
   </div>
 </footer>
 

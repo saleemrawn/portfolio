@@ -39,7 +39,7 @@
     },
     "footer": {
       "copyrightStart": 2026,
-      "showAttribution": true
+      "showAttribution": false
     },
     "loader": {
       "enabled": false,

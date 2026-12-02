@@ -1,0 +1,44 @@
+/* Footer brand plate: the Projects treatment. Black ground with brand-yellow
+   ink in both colour modes, set in Space Grotesk (mono text stays mono). Mono
+   labels are white; links are full yellow ink and turn white on hover. The
+   footer reads the --ink-* tokens, so those are redirected here. Unlayered,
+   so it overrides the layered footer styles and the palette accents
+   (including the accent top rule, now yellow). */
+.footer {
+  --ink-panel: var(--brand-black);
+  --ink-panel-2: var(--brand-black);
+  --ink-fg: var(--brand-yellow);
+  --ink-fg-2: var(--brand-yellow);
+  --ink-fg-3: var(--brand-yellow);
+  --accent: var(--brand-yellow);
+  --accent-text: var(--brand-yellow);
+  --accent-lit: var(--brand-yellow);
+  --on-accent: var(--brand-black);
+  --focus: var(--brand-yellow);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --brand-tracking: -0.035em;
+  background: var(--brand-black);
+  color: var(--brand-yellow);
+}
+
+/* Mono labels are white, as the Projects kicker and meta labels. */
+.footer__legal,
+.footer__legal a {
+  color: #fff;
+}
+
+/* The attribution rule drew in full --ink-fg-3; make it a hairline. */
+.footer__theme {
+  border-top-color: color-mix(in oklab, var(--brand-yellow) 25%, transparent);
+}
+
+/* Unlayered rest colours would beat the layered hovers, so restate them:
+   yellow links turn white, white legal links turn yellow. */
+.footer__theme a:hover {
+  color: #fff;
+}
+
+.footer__legal a:hover {
+  color: var(--brand-yellow);
+}
