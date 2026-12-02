@@ -1,0 +1,102 @@
+/* Contact brand block: the hero's treatment, so the page opens and closes on
+   the same block. Brand-yellow ground with black ink, inverted to black/yellow
+   in dark mode, set in Space Grotesk Bold (mono text stays mono). The copy
+   control is a flat tile like the header tools. Unlayered, so it overrides the
+   layered tone-* classes and the palette accents. */
+#contact {
+  --contact-bg: var(--brand-yellow);
+  --contact-ink: var(--brand-black);
+  --contact-tile-bg: var(--brand-black);
+  --contact-tile-ink: #fff;
+  --bg: var(--contact-bg);
+  --bg-2: var(--contact-bg);
+  --panel: var(--contact-bg);
+  --panel-2: var(--contact-bg);
+  --fg: var(--contact-ink);
+  --fg-2: var(--contact-ink); /* no grey text on yellow: it fails contrast */
+  --fg-3: var(--contact-ink);
+  --accent: var(--contact-ink);
+  --accent-text: var(--contact-ink);
+  --accent-lit: var(--contact-ink);
+  --on-accent: var(--contact-bg);
+  --line: color-mix(in srgb, var(--contact-ink) 30%, transparent);
+  --line-soft: color-mix(in srgb, var(--contact-ink) 16%, transparent);
+  --focus: var(--contact-ink);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --brand-tracking: -0.035em;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:root.dark #contact {
+  --contact-bg: var(--brand-black);
+  --contact-ink: var(--brand-yellow);
+  --contact-tile-bg: var(--brand-yellow);
+  --contact-tile-ink: var(--brand-black);
+}
+
+#contact .plate-head__title {
+  font-weight: 700;
+  line-height: 1; /* room for descenders under overflow: clip */
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+#contact .kicker::before {
+  background: currentColor;
+}
+
+/* The statement reads as one solid block, like the hero's name lines. */
+#contact .contact__statement {
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+#contact .contact__outline {
+  color: var(--fg);
+  -webkit-text-stroke: 0;
+}
+
+/* .display sets Anton 400 uppercase; give these the hero's bold instead. */
+#contact .contact__place,
+#contact .contact__profile-name {
+  font-weight: 700;
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+#contact .contact__email,
+#contact .contact__status {
+  font-weight: 700;
+  letter-spacing: var(--brand-tracking);
+}
+
+#contact .contact__status .status-dot {
+  background: var(--contact-ink);
+  box-shadow: none;
+}
+
+/* Copy: flat tile that turns white on hover, as the header tools. */
+#contact .contact__copy {
+  border: 0;
+  background: var(--contact-tile-bg);
+  color: var(--contact-tile-ink);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#contact .contact__copy:hover {
+  background: #fff;
+  color: var(--brand-black);
+}
+
+/* Pinned like About's: a dark-mode rule would otherwise paint it white. */
+#contact .plate__end-rule > span {
+  background: var(--contact-ink);
+}
