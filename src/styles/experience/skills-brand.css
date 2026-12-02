@@ -1,0 +1,86 @@
+/* Skills brand plate: the Experience paper plate. Paper ground with black ink
+   in both colour modes, set in Space Grotesk (mono text stays mono). Brand
+   yellow is only ever a fill, never text on paper: it is the filters' hover
+   tile and the pressed filter's count. Unlayered, so it overrides the layered
+   tone-* classes and the palette accents. */
+#skills {
+  --paper: #f7f7f2;
+  --paper-ink-2: #5c5c57; /* ~6.4:1 on paper */
+  --bg: var(--paper);
+  --bg-2: var(--paper);
+  --panel: var(--paper);
+  --panel-2: var(--paper);
+  --fg: var(--brand-black);
+  --fg-2: var(--paper-ink-2);
+  --fg-3: var(--paper-ink-2);
+  --accent: var(--brand-black);
+  --accent-text: var(--brand-black);
+  --accent-lit: var(--brand-black);
+  --on-accent: #fff;
+  --line: color-mix(in srgb, var(--brand-black) 18%, transparent);
+  --line-soft: color-mix(in srgb, var(--brand-black) 10%, transparent);
+  --focus: var(--brand-black);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --brand-tracking: -0.035em;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#skills .plate-head__title {
+  font-weight: 700;
+  line-height: 1; /* room for descenders under overflow: clip */
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+#skills .kicker::before {
+  background: currentColor;
+}
+
+/* Group and skill names take the hero's bold. Space Grotesk has no italic,
+   so the alternating serif-italic group names become upright too. */
+#skills .skills__group-name,
+#skills .skills__group:nth-child(even) .skills__group-name {
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: var(--brand-tracking);
+  text-transform: none;
+}
+
+#skills .skill__name {
+  font-weight: 700;
+  letter-spacing: var(--brand-tracking);
+}
+
+/* Filters: outlined like the work chips; pressed is a flat black tile and
+   hover a yellow one, as Experience's record toggle. Counts stay mono. */
+#skills .skills__filter {
+  border-color: color-mix(in srgb, var(--brand-black) 30%, transparent);
+  color: var(--brand-black);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#skills .skills__filter[aria-pressed="true"] {
+  border-color: var(--brand-black);
+  background: var(--brand-black);
+  color: #fff;
+}
+
+#skills .skills__filter[aria-pressed="true"] .skills__filter-count {
+  color: var(--brand-yellow);
+}
+
+#skills .skills__filter:hover {
+  border-color: var(--brand-yellow);
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+}
+
+#skills .skills__filter:hover .skills__filter-count {
+  color: var(--brand-black);
+}

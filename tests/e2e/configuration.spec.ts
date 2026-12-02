@@ -86,11 +86,12 @@ test.describe('single-file configuration', () => {
     }
     const fonts = await page.evaluate(() => [...document.fonts].map(font => ({ family: font.family, status: font.status })))
     expect(fonts.filter(font => font.status === 'error')).toEqual([])
+    // Instrument Serif is not required: the brand plates set every visible
+    // section in Space Grotesk, so it only loads when the index dialog opens.
     for (const family of [
       'Anton',
       'Space Grotesk Variable',
       'JetBrains Mono Variable',
-      'Instrument Serif',
     ])
       expect(fonts.some(font => font.family.replaceAll('"', '') === family && font.status === 'loaded'), `${family} must load, not silently fall back`).toBe(true)
     expect(failures).toEqual([])
