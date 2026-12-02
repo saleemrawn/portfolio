@@ -8,11 +8,9 @@
   .plate {
     position: relative;
     padding-block: var(--section-pad);
-    border-top: 2px solid var(--fg);
   }
 
   .plate--flush {
-    border-top: 0;
     padding-top: 0;
   }
 

@@ -217,7 +217,6 @@ html[data-active-section="projects"] .scene-hud {
 
 .plate {
   overflow: clip;
-  border-top: 1px solid var(--line);
   background-color: var(--bg);
   isolation: isolate;
   padding-block: var(--section-pad);
