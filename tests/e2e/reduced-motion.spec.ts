@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { isSectionEnabled } from '../helpers/cv'
+import { cv, isSectionEnabled } from '../helpers/cv'
 import { goToSection, waitForScrollReady } from './scroll-helpers'
+
+const { cursor, projectExhibition } = cv.site.features
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
@@ -48,8 +50,9 @@ test.describe('reduced motion', () => {
     await page.goto('./')
     await waitForScrollReady(page)
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
-    if (!isMobile) {
+    if (!isMobile && projectExhibition)
       await expect(page.locator('[data-project-exhibition]')).toHaveAttribute('data-project-scroll', 'true')
+    if (!isMobile && cursor) {
       await page.mouse.move(360, 240)
       await expect(page.locator('.cursor')).toHaveClass(/\bis-visible\b/)
       await expect(page.locator('html')).toHaveClass(/\bcursor-enabled\b/)
@@ -62,14 +65,16 @@ test.describe('reduced motion', () => {
     await expect(page.locator('.hero__pin')).toHaveCSS('position', 'static')
     await expect(page.locator('#about [data-ink-word]').first()).toHaveCSS('opacity', '1')
     await expect(page.locator('#about [data-title] .char').first()).toHaveCSS('transform', 'none')
-    await expect(page.locator('.cursor')).not.toHaveClass(/\bis-visible\b/)
+    if (cursor)
+      await expect(page.locator('.cursor')).not.toHaveClass(/\bis-visible\b/)
     await expect(page.locator('html')).not.toHaveClass(/\bcursor-enabled\b/)
     await expect(page.locator('body')).not.toHaveCSS('cursor', 'none')
 
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
-    if (!isMobile) {
+    if (!isMobile && projectExhibition)
       await expect(page.locator('[data-project-exhibition]')).toHaveAttribute('data-project-scroll', 'true')
+    if (!isMobile && cursor) {
       await page.mouse.move(400, 260)
       await expect(page.locator('.cursor')).toHaveClass(/\bis-visible\b/)
       await expect(page.locator('html')).toHaveClass(/\bcursor-enabled\b/)

@@ -86,10 +86,9 @@ test.describe('single-file configuration', () => {
     }
     const fonts = await page.evaluate(() => [...document.fonts].map(font => ({ family: font.family, status: font.status })))
     expect(fonts.filter(font => font.status === 'error')).toEqual([])
-    // Instrument Serif is not required: the brand plates, the index dialog
-    // included, set every visible element in Space Grotesk.
+    // Anton and Instrument Serif are not required: the brand plates, the index
+    // dialog included, set every visible element in Space Grotesk.
     for (const family of [
-      'Anton',
       'Space Grotesk Variable',
       'JetBrains Mono Variable',
     ])

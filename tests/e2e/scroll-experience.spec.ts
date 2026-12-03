@@ -24,6 +24,7 @@ test.describe('section-driven experience', () => {
 
   test('desktop exhibition advances horizontally without trapping the next section', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Touch viewports use the stacked project document')
+    test.skip(!cv.site.features.projectExhibition, 'Project exhibition is disabled in cv.json')
     await page.goto('./')
     await waitForScrollReady(page)
     await expect(page.locator('[data-project-exhibition]')).toHaveAttribute('data-project-scroll', 'true')
@@ -85,6 +86,7 @@ test.describe('section-driven experience', () => {
 
   test('keyboard focus brings the next horizontal case into view', async ({ page, isMobile }) => {
     test.skip(isMobile, 'The horizontal keyboard bridge is desktop-only')
+    test.skip(!cv.site.features.projectExhibition, 'Project exhibition is disabled in cv.json')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToProject(page, 1)
