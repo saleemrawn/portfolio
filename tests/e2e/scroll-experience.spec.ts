@@ -22,6 +22,29 @@ test.describe('section-driven experience', () => {
     await expect(page.locator('html')).not.toHaveClass(/\bscreen-mode\b/)
   })
 
+  test('section titles finish revealing wherever scrolling stops', async ({ page }) => {
+    await page.goto('./')
+    await waitForScrollReady(page)
+
+    const title = page.locator('#about-title')
+    const lastChar = page.locator('#about [data-title] .char').last()
+    const isSettled = () => lastChar.evaluate(element => new DOMMatrix(getComputedStyle(element).transform).isIdentity)
+    const scrollTitleTo = (fraction: number) => title.evaluate((element, viewportFraction) => {
+      const top = element.getBoundingClientRect().top + window.scrollY - window.innerHeight * viewportFraction
+      window.scrollTo({ top, behavior: 'instant' })
+    }, fraction)
+
+    // Stop with the title low in the viewport, where a scrubbed reveal would be half-masked.
+    await scrollTitleTo(0.85)
+    await expect.poll(isSettled).toBe(true)
+
+    // Scrolling back below the trigger must not hide it again.
+    await scrollTitleTo(1.05)
+    await expect.poll(() => title.evaluate(element => element.getBoundingClientRect().top > window.innerHeight)).toBe(true)
+    await page.waitForTimeout(500)
+    expect(await isSettled()).toBe(true)
+  })
+
   test('desktop exhibition advances horizontally without trapping the next section', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Touch viewports use the stacked project document')
     test.skip(!cv.site.features.projectExhibition, 'Project exhibition is disabled in cv.json')

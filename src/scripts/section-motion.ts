@@ -27,17 +27,14 @@ export function initReveals(main: HTMLElement): void {
   }
 
   for (const title of main.querySelectorAll<HTMLElement>('[data-title]')) {
+    // Play once instead of scrubbing so a heading never rests half-masked.
     gsap.fromTo(title.querySelectorAll('.char'), { yPercent: 108, rotation: 3 }, {
       yPercent: 0,
       rotation: 0,
+      duration: 0.8,
       stagger: 0.035,
       ease: 'power3.out',
-      scrollTrigger: {
-        trigger: title,
-        start: 'top 94%',
-        end: 'top 68%',
-        scrub: 0.65,
-      },
+      scrollTrigger: { trigger: title, start: 'top 90%', once: true },
     })
   }
 

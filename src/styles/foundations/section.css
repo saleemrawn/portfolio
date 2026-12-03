@@ -95,18 +95,6 @@
     will-change: transform;
   }
 
-  .motion-ready [data-title]:not(.is-in) .char {
-    opacity: 0;
-    transform: translateY(0.55em) rotate(3deg);
-  }
-
-  .motion-ready [data-title] .char {
-    transition:
-      opacity 0.55s var(--ease-expo),
-      transform 0.55s var(--ease-expo);
-    transition-delay: calc(var(--i) * 22ms);
-  }
-
   .plate-note {
     display: flex;
     flex-wrap: wrap;
