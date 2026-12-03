@@ -33,12 +33,22 @@
   box-shadow: none;
 }
 
+/* Record toggle ink: brand yellow on the black tile in light mode,
+   the plate's tile ink (black on yellow) in dark mode. */
+#experience {
+  --record-toggle-ink: var(--brand-yellow);
+}
+
+:root.dark #experience {
+  --record-toggle-ink: var(--plate-tile-ink);
+}
+
 /* Record toggle: flat tile that swaps on hover, as in the header. */
 #experience .expander__toggle {
   padding: 1rem 1.5rem;
   border: 0;
   background: var(--plate-tile-bg);
-  color: var(--plate-tile-ink);
+  color: var(--record-toggle-ink);
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;

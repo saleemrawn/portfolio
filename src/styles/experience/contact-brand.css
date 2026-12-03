@@ -7,7 +7,7 @@
   --contact-bg: var(--brand-yellow);
   --contact-ink: var(--brand-black);
   --contact-tile-bg: var(--brand-black);
-  --contact-tile-ink: #fff;
+  --contact-tile-ink: var(--brand-yellow);
   --bg: var(--contact-bg);
   --bg-2: var(--contact-bg);
   --panel: var(--contact-bg);
@@ -72,7 +72,8 @@
   letter-spacing: var(--brand-tracking);
 }
 
-/* Copy: flat tile that turns white on hover, as the header tools. */
+/* Copy: flat tile with yellow ink in light mode that turns white on hover,
+   as the header tools. */
 #contact .contact__copy {
   border: 0;
   background: var(--contact-tile-bg);
