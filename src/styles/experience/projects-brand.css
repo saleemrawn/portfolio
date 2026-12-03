@@ -2,8 +2,9 @@
    modes, set in Space Grotesk (mono text stays mono). Mono meta labels are
    white, as in About; numbers stay yellow. Controls are flat yellow tiles
    that turn white on hover. Unlayered, so it overrides the layered tone-*
-   classes and the palette accents. */
-#projects {
+   classes and the palette accents. The index dialog shares these tokens. */
+#projects,
+#indexDialog {
   --bg: var(--brand-black);
   --bg-2: var(--brand-black);
   --panel: var(--brand-black);

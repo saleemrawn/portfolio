@@ -3,10 +3,28 @@ import { gsap } from 'gsap'
 
 let initialized = false
 
+/** Ctrl/⌘K anywhere, or `/` outside a text field. */
+function isShortcut(event: KeyboardEvent): boolean {
+  if (event.defaultPrevented || event.altKey)
+    return false
+  const target = event.target
+  const typing = target instanceof HTMLElement
+    && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+  const command = (event.metaKey || event.ctrlKey)
+    && !event.shiftKey
+    && event.key.toLowerCase() === 'k'
+  const slash = event.key === '/'
+    && !event.metaKey
+    && !event.ctrlKey
+    && !typing
+  return command || slash
+}
+
 /**
- * Full-screen plate index. Native <dialog> gives focus trapping and Escape
- * handling; closing restores focus to the button that opened it, or to the
- * previously focused element when that button is hidden.
+ * Full-screen section index. Native <dialog> gives focus trapping and Escape
+ * handling, and focuses the close button on open; closing restores focus to
+ * the button that opened it, or to the previously focused element when that
+ * button is hidden.
  */
 export function initIndexDialog(): void {
   if (initialized)
@@ -105,6 +123,14 @@ export function initIndexDialog(): void {
   for (const trigger of triggers) {
     trigger.addEventListener('click', () => open(trigger))
   }
+
+  document.addEventListener('keydown', (event) => {
+    const trigger = triggers[0]
+    if (!trigger || !isShortcut(event))
+      return
+    event.preventDefault()
+    open(trigger)
+  })
 
   for (const closer of document.querySelectorAll<HTMLElement>('[data-index-close]')) {
     closer.addEventListener('click', () => close())

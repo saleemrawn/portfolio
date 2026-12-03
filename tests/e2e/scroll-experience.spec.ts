@@ -162,28 +162,4 @@ test.describe('section-driven experience', () => {
     await expect(dialog).toBeHidden()
     await expect(trigger).toBeFocused()
   })
-
-  test('command search follows a case deep link instead of a scene', async ({ page }) => {
-    await page.goto('./')
-    await waitForScrollReady(page)
-
-    await page.keyboard.press('ControlOrMeta+k')
-    const dialog = page.locator('#indexDialog')
-    await expect(dialog).toBeVisible()
-    await expect(dialog.locator('[data-command-input]')).toBeFocused()
-    const project = cv.projects[0]!
-    await dialog.locator('[data-command-input]').fill(project.name)
-
-    await expect(dialog.locator('[data-command-results]')).toBeVisible()
-    const hit = dialog.locator('[data-command-item]:visible').first()
-    await expect(hit).toContainText(project.name)
-    const href = await hit.locator('a').getAttribute('href')
-    expect(href).toMatch(/^#project-\d+$/)
-    await page.keyboard.press('Enter')
-
-    await expect(dialog).toBeHidden()
-    await expect(page).toHaveURL(new RegExp(`${href}$`))
-    await expect(page.locator(`${href} [data-project-title]`)).toBeInViewport()
-    await expect(page.locator('html')).toHaveAttribute('data-active-section', 'projects')
-  })
 })

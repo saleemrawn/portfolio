@@ -45,7 +45,7 @@ async function assertIndicatorAligned(page: Page, link: Locator): Promise<void> 
 }
 
 test.describe('floating navigation and cursor', () => {
-  test('the command shortcut reopens a closing menu and keeps navigation usable', async ({ page }) => {
+  test('the keyboard shortcut reopens a closing menu and keeps navigation usable', async ({ page }) => {
     await page.goto('./')
     await waitForScrollReady(page)
     const trigger = page.locator('[data-index-open]')
@@ -56,7 +56,7 @@ test.describe('floating navigation and cursor', () => {
     await page.keyboard.press('Escape')
     await page.keyboard.press('ControlOrMeta+k')
     await expect(dialog).toHaveAttribute('data-menu-state', 'open')
-    await expect(dialog.getByRole('searchbox')).toBeFocused()
+    await expect(dialog.locator('[data-index-close]')).toBeFocused()
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await expect(page.locator('html')).toHaveClass(/\bindex-open\b/)
 
