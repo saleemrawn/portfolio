@@ -15,7 +15,7 @@
   --topbar-bg: var(--brand-yellow);
   --topbar-ink: var(--brand-black);
   --topbar-slab: var(--brand-black);
-  --topbar-slab-ink: #fff;
+  --topbar-slab-ink: var(--brand-yellow);
   --topbar-height: var(--header-height);
   --topbar-compact-height: 4rem; /* 64px once the page has scrolled */
   --topbar-logo-height: 2.5rem;
