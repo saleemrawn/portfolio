@@ -69,7 +69,7 @@ function setDark(dark: boolean, animate: boolean, origin?: { x: number, y: numbe
   const clipPath = revealClip(origin)
   const transition = startThemeTransition(apply)
   void transition.ready.then(() => {
-    root.animate(
+    const reveal = root.animate(
       {
         clipPath: dark
           ? [...clipPath].reverse()
@@ -83,6 +83,10 @@ function setDark(dark: boolean, animate: boolean, origin?: { x: number, y: numbe
           : '::view-transition-new(theme-page)',
       },
     )
+    // skipTransition() drops the pseudo-elements but leaves this script-made
+    // animation running; end it with the transition (a no-op when it finishes).
+    const cancelReveal = () => reveal.cancel()
+    void transition.finished.then(cancelReveal, cancelReveal)
   }).catch(() => {
     // A superseded transition still applies its theme without the animation.
   })

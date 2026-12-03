@@ -31,15 +31,26 @@ test.describe('theme controls', () => {
     await page.waitForFunction(() => document.getAnimations().some(animation =>
       (animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition'),
     ))
+    // Wrapped so evaluateHandle returns before the change fires.
+    const reduced = await page.evaluateHandle(() => ({
+      change: new Promise<void>((resolve) => {
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => resolve(), { once: true })
+      }),
+    }))
     await page.emulateMedia({ reducedMotion: 'reduce' })
 
     await expect(page.locator('html')).toHaveClass(/\bdark\b/)
-    await expect.poll(() => page.evaluate(() => document.getAnimations().some(animation =>
-      (animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition'),
-    )), {
-      timeout: 250,
-      intervals: [0, 25, 50],
-    }).toBe(false)
+    // The theme's own listener was registered first, so one task after the
+    // change event its skipped transition has settled. A transition left to
+    // run would still be animating, whatever the machine's speed.
+    const lingering = await reduced.evaluate(async ({ change }) => {
+      await change
+      await new Promise(resolve => setTimeout(resolve))
+      return document.getAnimations().some(animation =>
+        (animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition'),
+      )
+    })
+    expect(lingering).toBe(false)
     await expect(page.locator('#themeSwitch')).toHaveAttribute('aria-pressed', 'true')
   })
 
