@@ -61,7 +61,7 @@
     "image": "/demo/avatar.svg",
     "email": "hello@saleemrawn.com",
     "url": "https://github.com/saleemrawn",
-    "summary": "An independent designer and developer exploring the space between clear systems and expressive interfaces. This fictional profile demonstrates the Constructa theme; every word, image, link and section is configurable in one JSON file.",
+    "summary": "I'm a full-stack software developer with 10 years of experience as a web designer, so I bring design and UX judgment into the code itself. I use AI-assisted workflows to ship clean, performant applications quickly, with the visual polish intact.",
     "theme": "red",
     "location": {
       "address": "London",
@@ -80,16 +80,16 @@
     "about": {
       "personalInfo": [
         {
-          "label": "Focus",
-          "value": "Development"
+          "label": "Background",
+          "value": "10 years in web design"
         },
         {
-          "label": "Location",
-          "value": "London, UK"
+          "label": "Now",
+          "value": "Full-stack development"
         },
         {
-          "label": "Approach",
-          "value": "Clarity with character"
+          "label": "Workflow",
+          "value": "Explore, Plan, Build & Review"
         }
       ],
       "traits": [
@@ -199,7 +199,7 @@
       "id": "about",
       "label": "About",
       "title": "About",
-      "kicker": "The person behind the work",
+      "kicker": "The person",
       "tagline": "Manifesto",
       "tone": "paper",
       "nav": true,
