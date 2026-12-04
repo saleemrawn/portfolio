@@ -352,12 +352,7 @@
       "name": "messgr.",
       "description": "A one-to-one messaging app: an Express REST API with PostgreSQL that handles accounts, conversations and messages, and a React frontend.",
       "isActive": true,
-      "highlights": [
-        "Editorial grids that adapt to every viewport",
-        "A restrained palette with architectural rhythm",
-        "Keyboard-friendly navigation throughout",
-        "Original vector mockup included with the theme"
-      ],
+      "highlights": [],
       "url": "https://example.com",
       "github": "https://github.com/saleemrawn/messaging-app",
       "skills": {
