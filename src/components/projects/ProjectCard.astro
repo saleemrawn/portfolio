@@ -1,6 +1,7 @@
 ---
 import type { ProjectRecord } from './types'
 import Icon from '@/components/ui/Icon.astro'
+import TechStack from '@/components/ui/TechStack.astro'
 import { asset, site, text } from '@/data/site'
 import ProjectArtwork from './ProjectArtwork.astro'
 import ProjectLinks from './ProjectLinks.astro'
@@ -66,6 +67,7 @@ const titleSize = Math.min(7.5, 85 / Math.max(project.name.length, 8))
 
     <div class="project__body">
       <p class="project__description">{project.description}</p>
+      <TechStack items={project.skills ?? {}} label={text('projects.stackLabel').replace('{name}', project.name)} />
       <div class="project__divider" aria-hidden="true"></div>
       <footer class="project__footer">
         {site.features.caseFiles && (

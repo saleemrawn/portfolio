@@ -1,6 +1,6 @@
 ---
 import Section from '@/components/Section.astro'
-import Icon from '@/components/ui/Icon.astro'
+import TechStack from '@/components/ui/TechStack.astro'
 import { cv } from '@/data/cv'
 import { text } from '@/data/site'
 import { formatPeriod, getYear } from '@/utils/date'
@@ -123,16 +123,7 @@ const work: typeof cv.work = [
                 </div>
               )}
 
-              {item.skills && Object.keys(item.skills).length > 0 && (
-                <ul class="work__stack" aria-label={text('experience.stackLabel').replace('{name}', item.name)}>
-                  {Object.entries(item.skills).map(([skill, icon]) => (
-                    <li class="work__chip">
-                      <Icon name={icon} width={13} height={13} aria-hidden="true" />
-                      <span>{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <TechStack items={item.skills ?? {}} label={text('experience.stackLabel').replace('{name}', item.name)} />
             </div>
           </li>
         )

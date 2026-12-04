@@ -146,6 +146,7 @@ const projectSchema = z.strictObject({
   highlights: stringListSchema.optional(),
   url: linkSchema,
   github: linkSchema,
+  skills: z.record(z.string(), z.string()).optional(),
   image: z
     .strictObject({
       url: assetSchema,

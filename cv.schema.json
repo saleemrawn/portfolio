@@ -1819,6 +1819,13 @@
             "Selected work"
           ]
         },
+        "projects.stackLabel": {
+          "type": "string",
+          "description": "Interface copy: projects.stackLabel. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "{name} tech stack"
+          ]
+        },
         "section.continue": {
           "type": "string",
           "description": "Interface copy: section.continue. Keep any {placeholder} tokens intact.",
@@ -2812,6 +2819,15 @@
                 "maxLength": 0
               }
             ]
+          },
+          "skills": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "image": {
             "type": "object",

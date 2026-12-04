@@ -82,6 +82,7 @@ export const componentCopy: Record<string, string> = {
   'projects.selected': 'Selected work',
   'projects.explore': 'Scroll to explore',
   'projects.navigation': 'Choose a project',
+  'projects.stackLabel': '{name} tech stack',
   'case.closeLabel': 'Close case file',
   'case.hint': 'Esc to close \u00B7 \u2190 \u2192 to browse',
   'case.figure': 'Fig.',

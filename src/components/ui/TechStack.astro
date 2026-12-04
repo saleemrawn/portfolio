@@ -1,0 +1,51 @@
+---
+import Icon from '@/components/ui/Icon.astro'
+
+interface Props {
+  /** Skill label mapped to an icon name (mdi, ri, or simple-icons). */
+  items: Record<string, string>
+  label: string
+}
+
+const { items, label } = Astro.props
+const entries = Object.entries(items)
+---
+{entries.length > 0 && (
+  <ul class="tech-stack" aria-label={label}>
+    {entries.map(([skill, icon]) => (
+      <li class="tech-stack__chip">
+        <Icon name={icon} width={13} height={13} aria-hidden="true" />
+        <span>{skill}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  @layer components {
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.3rem;
+    }
+
+    .tech-stack__chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.45rem;
+      border: 1px solid var(--line);
+      color: var(--fg-3);
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .tech-stack__chip svg {
+      color: var(--accent-text);
+    }
+  }
+</style>

@@ -62,6 +62,6 @@
 }
 
 /* Dark: mono meta labels are white, as About's kicker and fact labels. */
-:root.dark :is(#experience, #skills) :is(.kicker, .work__range, .work__location, .work__chip, .skills__group-count, .skill__index) {
+:root.dark :is(#experience, #skills) :is(.kicker, .work__range, .work__location, .tech-stack__chip, .skills__group-count, .skill__index) {
   color: #fff;
 }
