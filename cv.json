@@ -29,6 +29,7 @@
       "scrollMotion": true,
       "projectExhibition": false,
       "caseFiles": false,
+      "projectLightbox": false,
       "cursor": false,
       "blueprint": false,
       "commandPalette": true,

@@ -154,6 +154,10 @@
               "default": true,
               "type": "boolean"
             },
+            "projectLightbox": {
+              "default": true,
+              "type": "boolean"
+            },
             "cursor": {
               "default": true,
               "type": "boolean"

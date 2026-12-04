@@ -222,7 +222,7 @@
     display: block;
   }
 
-  .project__media:hover .project__image {
+  a.project__media:hover .project__image {
     transform: scale(1.035);
   }
 

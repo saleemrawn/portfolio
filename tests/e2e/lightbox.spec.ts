@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
-import { isSectionEnabled } from '../helpers/cv'
+import { cv, isSectionEnabled } from '../helpers/cv'
 import { goToProject, goToSection, waitForScrollReady } from './scroll-helpers'
 
 async function assertLightbox(page: Page, group: 'projects' | 'gallery'): Promise<void> {
@@ -33,10 +33,18 @@ async function assertLightbox(page: Page, group: 'projects' | 'gallery'): Promis
 
 test.describe('image lightbox', () => {
   test('projects open the project image and close on Escape', async ({ page }) => {
+    test.skip(!cv.site.features.projectLightbox, 'Project lightbox is disabled in configuration')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToProject(page, 1)
     await assertLightbox(page, 'projects')
+  })
+
+  test('projects render static images when the project lightbox is disabled', async ({ page }) => {
+    test.skip(cv.site.features.projectLightbox, 'Project lightbox is enabled in configuration')
+    await page.goto('./')
+    await expect(page.locator('#projects [data-lightbox]')).toHaveCount(0)
+    await expect(page.locator('#projects a.project__media')).toHaveCount(0)
   })
 
   test('gallery opens the gallery image and closes on Escape', async ({ page }) => {

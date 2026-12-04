@@ -20,6 +20,17 @@ const { image } = project
 const mediaClass = image?.position === 'container'
 ? 'project__media--contain'
 : 'project__media--cover'
+const hasLightbox = site.features.projectLightbox
+const MediaTag = hasLightbox ? 'a' : 'div'
+const lightboxAttributes = hasLightbox && image
+  ? {
+      'href': asset(image.url),
+      'data-lightbox': 'projects',
+      'data-caption': project.name,
+      'data-cursor': text('cursor.view'),
+      'aria-label': text('common.imageLabel').replace('{name}', project.name),
+    }
+  : {}
 const flipped = index % 2 === 1
 const titleSize = Math.min(7.5, 85 / Math.max(project.name.length, 8))
 ---
@@ -43,23 +54,19 @@ const titleSize = Math.min(7.5, 85 / Math.max(project.name.length, 8))
       <div class="project__media-shadow" aria-hidden="true"></div>
       {image
         ? (
-            <a
+            <MediaTag
               class:list={[
                 'project__media',
                 mediaClass,
               ]}
-              href={asset(image.url)}
-              data-lightbox="projects"
-              data-caption={project.name}
-              data-cursor={text('cursor.view')}
-              aria-label={text('common.imageLabel').replace('{name}', project.name)}
+              {...lightboxAttributes}
               data-scroll="media"
             >
               <ProjectArtwork image={image} name={project.name} variant="project" />
-              <span class="project__open" aria-hidden="true"><span>{text('common.openImage')}</span><span>↗</span></span>
+              {hasLightbox && <span class="project__open" aria-hidden="true"><span>{text('common.openImage')}</span><span>↗</span></span>}
               <span class="project__corner project__corner--tl" aria-hidden="true"></span>
               <span class="project__corner project__corner--br" aria-hidden="true"></span>
-            </a>
+            </MediaTag>
           )
         : <div class="project__media project__media--empty" aria-hidden="true"><span class="mono">{text('common.noPreview')}</span></div>}
       <span class="project__media-label mono" aria-hidden="true">{text('case.figure')} {number} / {project.name}</span>

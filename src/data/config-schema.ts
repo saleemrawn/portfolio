@@ -201,6 +201,7 @@ export const siteSchema = z.object({
     sectionTransitions: z.boolean().default(true),
     projectExhibition: z.boolean().default(true),
     caseFiles: z.boolean().default(true),
+    projectLightbox: z.boolean().default(true),
     cursor: z.boolean().default(true),
     blueprint: z.boolean().default(true),
     commandPalette: z.boolean().default(true),
