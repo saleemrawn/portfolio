@@ -209,7 +209,7 @@
       "id": "experience",
       "label": "Experience",
       "title": "Experience",
-      "kicker": "Practice, in progress",
+      "kicker": "Path so far",
       "tagline": "Service record",
       "tone": "ink",
       "nav": true,
@@ -268,49 +268,82 @@
   ],
   "work": [
     {
-      "name": "Independent Practice",
-      "position": "Designer & Developer",
+      "name": "SMLWRLD",
+      "position": "Web Designer",
       "location": "London",
-      "location_type": "Remote",
-      "url": "https://example.com",
-      "startDate": "2023-01",
-      "summary": "Example role: bring visual identity, interaction and implementation together. Replace this entry with your own work history.",
+      "location_type": "Hybrid",
+      "url": "",
+      "startDate": "2015-01",
+      "endDate": "2025-02",
+      "summary": "Designed and developed responsive client intranets using UX, HTML/CSS, JavaScript, prototypes and design systems to deliver consistent, user-focused digital experiences.",
       "responsibilities": [
-        "Translate briefs into accessible design systems",
-        "Build and maintain fast static experiences",
-        "Document design decisions for future collaborators"
+        "Designed and developed collaborative intranet websites for desktop and mobile users.",
+        "Developed front-end interfaces using HTML and CSS.",
+        "Implemented front-end JavaScript enhancements",
+        "Created wireframes and interactive prototypes to plan and validate website features and user experiences.",
+        "Created design systems by translating client branding into reusable UI components and styles compatible with the intranet platform.",
+        "Applied UX practices, including user stories and user flows, to improve usability and navigation.",
+        "Worked with clients and internal teams to understand requirements and translate them into practical design solutions.",
+        "Used site analytics, heatmaps and session recordings to identify usability issues and improve user flows.",
+        "Worked closely with developers to ensure designs were implemented accurately and consistently.",
+        "Designed and developed email newsletters and digital communications.",
+        "Designed in-house marketing materials, including videos, eBooks and business cards.",
+        "Maintained and improved existing intranet platforms based on client requirements and user feedback.",
+        "Managed multiple design projects and delivered work to agreed deadlines."
       ],
-      "achievements": [
-        "A coherent handoff from exploration to production",
-        "Reduced visual complexity without losing character"
-      ],
+      "achievements": [],
       "skills": {
-        "TypeScript": "simple-icons:typescript",
-        "Astro": "simple-icons:astro",
+        "Figma": "simple-icons:figma",
+        "Photoshop": "simple-icons:adobephotoshop",
+        "Illustrator": "simple-icons:adobeillustrator",
+        "InDesign": "simple-icons:adobeindesign",
+        "After Effects": "simple-icons:adobeaftereffects",
+        "Premier Pro": "simple-icons:adobepremierepro",
+        "Invision": "simple-icons:invision",
+        "HTML": "simple-icons:html5",
         "CSS": "simple-icons:css",
-        "Figma": "simple-icons:figma"
+        "JavaScript": "simple-icons:javascript",
+        "Visual Studio": "simple-icons:visualstudio"
       }
     },
     {
-      "name": "Form & Function Studio",
-      "position": "Creative Developer",
+      "name": "SMLWRLD",
+      "position": "Project Manager",
       "location": "London",
-      "location_type": "Hybrid",
-      "startDate": "2021-06",
-      "endDate": "2022-12",
-      "summary": "Example role: prototype expressive digital experiences with a multidisciplinary team. This is fictional demo content, not a real employment claim.",
+      "location_type": "Remote",
+      "url": "",
+      "startDate": "2023-06",
+      "endDate": "2025-02",
+      "summary": "Managed digital projects, aligning client requirements, budgets and timelines while coordinating developers, resources and stakeholders to deliver projects effectively.",
       "responsibilities": [
-        "Prototype scroll-driven interactions",
-        "Connect reusable components to structured content"
+        "Working with clients to determine project objectives, requirements, and budget.",
+        "Developing project plans that outline the scope, timelines, costings, and deliverables.",
+        "Collaborating with developers to assign tasks and responsibilities.",
+        "Management of resource allocation based on project priorities and changing requirements.",
+        "Communicating with clients on a weekly basis to provide updates on development progress and any issues.",
+        "Providing training and support post-launch.",
+        "Identifying areas for improvement within project management and development processes."
       ],
-      "achievements": [
-        "Delivered documented and reusable interface patterns"
+      "achievements": [],
+      "skills": {}
+    },
+    {
+      "name": "Bough Digital",
+      "position": "Senior SEO Account Manager",
+      "location": "London",
+      "location_type": "On-Site",
+      "url": "",
+      "startDate": "2012-07",
+      "endDate": "2014-07",
+      "summary": "Managed SEO campaigns through keyword, competitor and industry research, website performance analysis, link-building strategies and regular client reporting.",
+      "responsibilities": [
+        "Research & implementation of link-building campaigns.",
+        "Conducted keyword research, external-link, competitor & industry analysis.",
+        "Analysis of client’s website performance using 3rd party tools.",
+        "Provided weekly & monthly client reports on SEO progress & projects."
       ],
-      "skills": {
-        "JavaScript": "simple-icons:javascript",
-        "Vue": "simple-icons:vuedotjs",
-        "Git": "simple-icons:git"
-      }
+      "achievements": [],
+      "skills": {}
     }
   ],
   "volunteer": [],
