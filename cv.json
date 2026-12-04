@@ -219,7 +219,7 @@
       "id": "projects",
       "label": "Projects",
       "title": "Projects",
-      "kicker": "A selection of things made",
+      "kicker": "Things I’ve built",
       "tagline": "Case files",
       "tone": "paper",
       "nav": true,
@@ -349,8 +349,8 @@
   "volunteer": [],
   "projects": [
     {
-      "name": "Forma Studio",
-      "description": "A fictional architecture journal exploring how space, type and structure can work together.",
+      "name": "messgr.",
+      "description": "A one-to-one messaging app: an Express REST API with PostgreSQL that handles accounts, conversations and messages, and a React frontend.",
       "isActive": true,
       "highlights": [
         "Editorial grids that adapt to every viewport",
@@ -359,56 +359,21 @@
         "Original vector mockup included with the theme"
       ],
       "url": "https://example.com",
-      "github": "https://github.com/MiraHikari/astro-constructivist",
+      "github": "https://github.com/saleemrawn/messaging-app",
+      "skills": {
+        "Express": "simple-icons:express",
+        "PostgreSQL": "simple-icons:postgresql",
+        "Prisma ORM": "simple-icons:prisma",
+        "TypeScript": "simple-icons:typescript",
+        "React": "simple-icons:react",
+        "Tailwind CSS": "simple-icons:tailwindcss",
+        "Axios": "simple-icons:axios",
+        "Vite": "simple-icons:vite",
+        "Vitest": "simple-icons:vitest",
+        "ESLint": "simple-icons:eslint"
+      },
       "image": {
-        "url": "/demo/project-forma.svg",
-        "position": "container"
-      }
-    },
-    {
-      "name": "Common Ground",
-      "description": "A concept platform for people who make useful things together. Less interface, more intention.",
-      "isActive": true,
-      "highlights": [
-        "A clear, flexible identity system",
-        "Human-readable content and open layouts",
-        "Progressive enhancement over client-side complexity"
-      ],
-      "url": "https://example.com",
-      "github": "https://github.com/MiraHikari/astro-constructivist",
-      "image": {
-        "url": "/demo/project-common.svg",
-        "position": "container"
-      }
-    },
-    {
-      "name": "Open Index",
-      "description": "An imagined research library. A place for references, connections and ideas worth keeping.",
-      "isActive": true,
-      "highlights": [
-        "Structured information with room to breathe",
-        "Fast search and carefully considered hierarchy",
-        "A complete example case, not a claimed client project"
-      ],
-      "url": "https://example.com",
-      "github": "https://github.com/MiraHikari/astro-constructivist",
-      "image": {
-        "url": "/demo/project-index.svg",
-        "position": "container"
-      }
-    },
-    {
-      "name": "Fieldwork",
-      "description": "A self-initiated concept archive of color, shape and quiet observations.",
-      "isActive": false,
-      "highlights": [
-        "Art direction without decorative noise",
-        "Responsive image and type compositions",
-        "Original SVG artwork with no remote image dependency"
-      ],
-      "url": "https://example.com",
-      "image": {
-        "url": "/demo/project-fieldwork.svg",
+        "url": "/projects/messgr.png",
         "position": "container"
       }
     }
