@@ -1,9 +1,7 @@
 ---
 import type { ProjectRecord } from './types'
-import ConstructionMark from '@/components/ConstructionMark.astro'
 import Icon from '@/components/ui/Icon.astro'
 import { asset, site, text } from '@/data/site'
-import { stripLeadingEmoji } from '@/utils/text'
 import ProjectArtwork from './ProjectArtwork.astro'
 import ProjectLinks from './ProjectLinks.astro'
 import StatusStamp from './StatusStamp.astro'
@@ -67,13 +65,8 @@ const titleSize = Math.min(7.5, 85 / Math.max(project.name.length, 8))
     </div>
 
     <div class="project__body">
-      <div class="project__symbol" aria-hidden="true"><ConstructionMark mode={flipped ? 'outline' : 'solid'} /></div>
       <p class="project__description">{project.description}</p>
-      {project.highlights && project.highlights.length > 0 && (
-        <ul class="project__highlights">
-          {project.highlights.map(highlight => <li><span class="project__bullet" aria-hidden="true"></span><span>{stripLeadingEmoji(highlight)}</span></li>)}
-        </ul>
-      )}
+      <div class="project__divider" aria-hidden="true"></div>
       <footer class="project__footer">
         {site.features.caseFiles && (
           <button class="btn" type="button" data-case-open data-case-index={index} aria-haspopup="dialog" aria-controls="projectCase" aria-label={text('common.caseLabel').replace('{name}', project.name)}>

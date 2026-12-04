@@ -153,35 +153,15 @@
   align-self: stretch;
 }
 
-.project-exhibition[data-project-scroll="true"] .project__symbol {
-  flex: none;
-  width: 3.6rem;
-  height: 3.6rem;
-  margin-bottom: 0.7rem;
-}
-
 .project-exhibition[data-project-scroll="true"] .project__description {
   flex: none;
   font-size: clamp(0.8rem, 1vw, 0.95rem);
   line-height: 1.6;
 }
 
-.project-exhibition[data-project-scroll="true"] .project__highlights {
+.project-exhibition[data-project-scroll="true"] .project__divider {
   flex: none;
-  gap: 0.55rem;
   margin-top: 0.9rem;
-  padding-top: 0.9rem;
-}
-
-.project-exhibition[data-project-scroll="true"] .project__highlights li {
-  font-size: clamp(0.72rem, 0.86vw, 0.82rem);
-  line-height: 1.5;
-}
-
-/* The complete record remains in the real case dialog and stacked fallback. */
-
-.project-exhibition[data-project-scroll="true"] .project__highlights li:nth-child(n + 3) {
-  display: none;
 }
 
 .project-exhibition[data-project-scroll="true"] .project__footer {
@@ -255,24 +235,12 @@
     font-size: min(6vw, 10svh, var(--project-title-size));
   }
 
-  .project-exhibition[data-project-scroll="true"] .project__symbol {
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-bottom: 0.6rem;
-  }
-
   .project-exhibition[data-project-scroll="true"] .project__description {
     font-size: 0.8rem;
     line-height: 1.5;
   }
 
-  .project-exhibition[data-project-scroll="true"] .project__highlights {
+  .project-exhibition[data-project-scroll="true"] .project__divider {
     margin-top: 0.7rem;
-    padding-top: 0.7rem;
-    gap: 0.35rem;
-  }
-
-  .project-exhibition[data-project-scroll="true"] .project__highlights li {
-    font-size: 0.72rem;
   }
 }
