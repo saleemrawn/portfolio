@@ -40,7 +40,7 @@ const work: typeof cv.work = [
           <li class:list={['work', isCurrent && 'work--current']}>
             <header class="work__period">
               <span class="work__index mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <span class="work__year display" aria-hidden="true">{getYear(item.startDate) ?? '—'}</span>
+              <span class="work__year display" aria-hidden="true">{getYear(item.endDate) ?? getYear(item.startDate) ?? '—'}</span>
               <span class="work__range mono">{formatPeriod(item.startDate, item.endDate, text('common.now'))}</span>
               {isCurrent && (
                 <span class="work__current stamp">

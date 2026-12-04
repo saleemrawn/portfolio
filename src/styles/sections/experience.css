@@ -194,7 +194,7 @@
 
       .work__details {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
         padding: 1.2rem 0 0.4rem;
         border-top: 1px solid var(--line);
@@ -275,10 +275,6 @@
           letter-spacing: -0.065em;
           color: var(--fg-2);
           -webkit-text-stroke: 0;
-        }
-
-        .work__details {
-          grid-template-columns: 1fr;
         }
       }
 
