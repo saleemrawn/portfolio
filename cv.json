@@ -372,6 +372,30 @@
         "url": "/projects/messgr.png",
         "position": "container"
       }
+    },
+    {
+      "name": "Where's Wally",
+      "description": "A photo-tagging game where players race against the clock to find characters in a series of illustrations. Built with an Express REST API and PostgreSQL, which validates guesses and tracks game times server-side, alongside a React frontend.",
+      "isActive": true,
+      "highlights": [],
+      "url": "https://example.com",
+      "github": "https://github.com/saleemrawn/wheres-wally",
+      "skills": {
+        "Express": "simple-icons:express",
+        "PostgreSQL": "simple-icons:postgresql",
+        "Prisma ORM": "simple-icons:prisma",
+        "TypeScript": "simple-icons:typescript",
+        "React": "simple-icons:react",
+        "Tailwind CSS": "simple-icons:tailwindcss",
+        "Axios": "simple-icons:axios",
+        "Vite": "simple-icons:vite",
+        "Vitest": "simple-icons:vitest",
+        "ESLint": "simple-icons:eslint"
+      },
+      "image": {
+        "url": "/projects/wheres-wally.png",
+        "position": "container"
+      }
     }
   ],
   "education": [
