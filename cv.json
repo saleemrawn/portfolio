@@ -350,6 +350,31 @@
   "volunteer": [],
   "projects": [
     {
+      "name": "Odin",
+      "description": "A social media microblog for short posts, threaded replies, likes and follows, with private accounts, blocking and live updates. Built with an Express REST API, socket.io and PostgreSQL, alongside a React frontend.",
+      "isActive": true,
+      "highlights": [],
+      "url": "https://example.com",
+      "github": "https://github.com/saleemrawn/social-media",
+      "skills": {
+        "Express": "simple-icons:express",
+        "PostgreSQL": "simple-icons:postgresql",
+        "Prisma ORM": "simple-icons:prisma",
+        "Passport": "simple-icons:passport",
+        "Socket.io": "simple-icons:socketdotio",
+        "TypeScript": "simple-icons:typescript",
+        "React": "simple-icons:react",
+        "React Router": "simple-icons:reactrouter",
+        "Tailwind CSS": "simple-icons:tailwindcss",
+        "Vite": "simple-icons:vite",
+        "Vitest": "simple-icons:vitest"
+      },
+      "image": {
+        "url": "/projects/odin.png",
+        "position": "container"
+      }
+    },
+    {
       "name": "messgr.",
       "description": "A one-to-one messaging app: an Express REST API with PostgreSQL that handles accounts, conversations and messages, and a React frontend.",
       "isActive": true,
