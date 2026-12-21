@@ -97,12 +97,15 @@
   column-gap: 2rem;
 }
 
-/* Buttons: flat yellow tiles that turn white, as the header tools. */
+/* Buttons: flat yellow tiles that turn white, as the header tools. Sized to
+   match the experience record toggle. */
 #projects .project__footer .btn {
+  padding: 1rem 1.5rem;
   border: 0;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
+  line-height: inherit;
   letter-spacing: normal;
   text-transform: none;
 }
