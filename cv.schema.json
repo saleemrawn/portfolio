@@ -1907,13 +1907,6 @@
             "Built with Constructa"
           ]
         },
-        "site.themeDescription": {
-          "type": "string",
-          "description": "Interface copy: site.themeDescription. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "A constructivist Astro theme. One file. Entirely yours."
-          ]
-        },
         "skills.all": {
           "type": "string",
           "description": "Interface copy: skills.all. Keep any {placeholder} tokens intact.",
