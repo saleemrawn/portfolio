@@ -370,7 +370,7 @@
         "Vitest": "simple-icons:vitest"
       },
       "image": {
-        "url": "/projects/odin.png",
+        "url": "/projects/odin.webp",
         "position": "container"
       }
     },
@@ -394,7 +394,7 @@
         "ESLint": "simple-icons:eslint"
       },
       "image": {
-        "url": "/projects/messgr.png",
+        "url": "/projects/messgr.webp",
         "position": "container"
       }
     },
@@ -418,7 +418,7 @@
         "ESLint": "simple-icons:eslint"
       },
       "image": {
-        "url": "/projects/wheres-wally.png",
+        "url": "/projects/wheres-wally.webp",
         "position": "container"
       }
     }
