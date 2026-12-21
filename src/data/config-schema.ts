@@ -190,7 +190,7 @@ export const siteSchema = z.object({
     title: z.string().default(''),
     description: z.string().default(''),
     keywords: z.array(z.string()).default([]),
-    image: assetSchema.default('/og.png'),
+    image: assetSchema.default('/og.webp'),
     imageAlt: z.string().default('Constructa - a constructivist portfolio theme for Astro'),
     twitterHandle: z.string().default(''),
     noIndex: z.boolean().default(false),
