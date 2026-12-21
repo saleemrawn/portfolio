@@ -9,15 +9,15 @@
     "favicon": "/favicon.svg",
     "appleTouchIcon": "/apple-touch-icon.png",
     "seo": {
-      "title": "Constructa | A Constructivist Astro Portfolio Theme",
-      "description": "An expressive, agent-friendly Astro portfolio theme. Configure content, navigation, typography, motion, palettes and SEO in one cv.json. Explore the live demo.",
+      "title": "Saleem Rawn | Full-Stack Software Developer in London",
+      "description": "Full-stack software developer in London with 10 years of experience as a web designer. I build clean, fast web apps with React, Node and TypeScript.",
       "keywords": [
-        "Astro theme",
-        "constructivist design",
-        "portfolio template",
-        "agent-friendly",
-        "single-file configuration",
-        "scroll-driven animation"
+        "Saleem Rawn",
+        "full-stack developer",
+        "software developer London",
+        "React",
+        "Node",
+        "TypeScript"
       ],
       "image": "/og.webp",
       "imageAlt": "Saleem Rawn, Software Developer, London, UK",
