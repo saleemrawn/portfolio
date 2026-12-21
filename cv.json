@@ -518,26 +518,62 @@
       ]
     },
     {
-      "name": "SQL",
-      "icon": "simple-icons:mysql",
+      "name": "Express",
+      "icon": "simple-icons:express",
       "level": "Intermediate",
       "category": "Backend",
       "keywords": [
-        "Database",
-        "SQL",
-        "Data Storage",
-        "Backend"
+        "Web Development",
+        "Backend",
+        "Node Framework",
+        "Server"
       ]
     },
     {
-      "name": "MongoDB",
-      "icon": "simple-icons:mongodb",
+      "name": "REST APIs",
+      "icon": "mdi:api",
+      "level": "Intermediate",
+      "category": "Backend",
+      "keywords": [
+        "Web Development",
+        "Backend",
+        "API Design",
+        "HTTP"
+      ]
+    },
+    {
+      "name": "Authentication (JWT / Passport)",
+      "icon": "simple-icons:jsonwebtokens",
+      "level": "Intermediate",
+      "category": "Backend",
+      "keywords": [
+        "Backend",
+        "Authentication",
+        "JWT",
+        "Passport"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "simple-icons:postgresql",
       "level": "Intermediate",
       "category": "Backend",
       "keywords": [
         "Database",
         "Files",
         "Data Storage",
+        "Backend"
+      ]
+    },
+    {
+      "name": "Prisma",
+      "icon": "simple-icons:prisma",
+      "level": "Intermediate",
+      "category": "Backend",
+      "keywords": [
+        "Database",
+        "ORM",
+        "Migrations",
         "Backend"
       ]
     },
@@ -565,19 +601,6 @@
       ]
     },
     {
-      "name": "Next.js",
-      "icon": "ri:nextjs-line",
-      "level": "Intermediate",
-      "category": "Frontend",
-      "keywords": [
-        "Web Development",
-        "Frontend",
-        "React Framework",
-        "SSR",
-        "Static Generation"
-      ]
-    },
-    {
       "name": "React",
       "icon": "mdi:react",
       "level": "Expert",
@@ -590,36 +613,15 @@
       ]
     },
     {
-      "name": "Vue",
-      "icon": "mdi:vuejs",
+      "name": "React Router",
+      "icon": "simple-icons:reactrouter",
       "level": "Intermediate",
       "category": "Frontend",
       "keywords": [
         "Web Development",
         "Frontend",
-        "JavaScript Library",
-        "UI"
-      ]
-    },
-    {
-      "name": "Docker",
-      "icon": "mdi:docker",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Virtual Environments",
-        "Backend"
-      ]
-    },
-    {
-      "name": "NestJS",
-      "icon": "simple-icons:nestjs",
-      "level": "Intermediate",
-      "category": "Backend",
-      "keywords": [
-        "Web Development",
-        "Backend",
-        "IOC"
+        "Routing",
+        "React"
       ]
     },
     {
@@ -634,24 +636,36 @@
       ]
     },
     {
-      "name": "WordPress",
-      "icon": "ri:wordpress-fill",
+      "name": "Vitest",
+      "icon": "simple-icons:vitest",
       "level": "Intermediate",
       "category": "Tooling",
       "keywords": [
-        "PHP",
-        "Full-Stack",
-        "Frontend"
+        "Testing",
+        "Unit Testing",
+        "Integration Testing"
       ]
     },
     {
-      "name": "Golang",
-      "icon": "simple-icons:go",
-      "level": "Beginner",
-      "category": "Core",
+      "name": "React Testing Library",
+      "icon": "simple-icons:testinglibrary",
+      "level": "Intermediate",
+      "category": "Tooling",
       "keywords": [
-        "Backend",
-        "Cloud Services"
+        "Testing",
+        "Component Testing",
+        "React"
+      ]
+    },
+    {
+      "name": "Playwright",
+      "icon": "simple-icons:playwright",
+      "level": "Beginner",
+      "category": "Tooling",
+      "keywords": [
+        "Testing",
+        "End-to-End Testing",
+        "Browser Automation"
       ]
     },
     {
@@ -668,52 +682,6 @@
       ]
     },
     {
-      "name": "PHP",
-      "icon": "simple-icons:php",
-      "level": "Intermediate",
-      "category": "Core",
-      "keywords": [
-        "Web Development",
-        "Backend",
-        "Full-Stack"
-      ]
-    },
-    {
-      "name": "Nginx",
-      "icon": "simple-icons:nginx",
-      "level": "Intermediate",
-      "category": "Backend",
-      "keywords": [
-        "Web Development",
-        "Backend",
-        "Web Server"
-      ]
-    },
-    {
-      "name": "Tauri",
-      "icon": "simple-icons:tauri",
-      "level": "Intermediate",
-      "category": "Other",
-      "keywords": [
-        "Desktop Apps",
-        "Rust",
-        "WebView",
-        "Cross-Platform"
-      ]
-    },
-    {
-      "name": "Rust",
-      "icon": "simple-icons:rust",
-      "level": "Intermediate",
-      "category": "Core",
-      "keywords": [
-        "Desktop Apps",
-        "WebView",
-        "Systems Programming",
-        "High Performance"
-      ]
-    },
-    {
       "name": "Socket.IO",
       "icon": "simple-icons:socketdotio",
       "level": "Beginner",
@@ -721,26 +689,6 @@
       "keywords": [
         "Real-Time Communication",
         "Websocket"
-      ]
-    },
-    {
-      "name": "Electron",
-      "icon": "simple-icons:electron",
-      "level": "Beginner",
-      "category": "Other",
-      "keywords": [
-        "Desktop Apps",
-        "WebView"
-      ]
-    },
-    {
-      "name": "Shell",
-      "icon": "simple-icons:shell",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Scripting",
-        "Automation"
       ]
     },
     {
@@ -752,45 +700,6 @@
         "OS",
         "Scripting",
         "Automation"
-      ]
-    },
-    {
-      "name": "Vercel",
-      "icon": "simple-icons:vercel",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Serverless",
-        "Static Site Hosting"
-      ]
-    },
-    {
-      "name": "Netlify",
-      "icon": "simple-icons:netlify",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Serverless",
-        "Static Site Hosting"
-      ]
-    },
-    {
-      "name": "Tencent Cloud",
-      "icon": "mdi:cloud-outline",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Cloud Services"
-      ]
-    },
-    {
-      "name": "Cloudflare Edge Functions",
-      "icon": "simple-icons:cloudflare",
-      "level": "Expert",
-      "category": "Tooling",
-      "keywords": [
-        "Serverless",
-        "Edge Computing"
       ]
     }
   ],
