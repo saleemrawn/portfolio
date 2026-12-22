@@ -65,6 +65,7 @@ const next = allSections[allSections.findIndex(item => item.id === 'top') + 1]
 ---
 <section id="top" class="hero" aria-labelledby="hero-title" data-scroll-section data-section-index={settings.index} data-section-label={settings.label}>
   <div class="hero__pin">
+    <div class="hero__pattern" aria-hidden="true" data-hero-pattern></div>
     <div class="hero__layout shell" style={`--name-lines: ${lineCount}; --name-units: ${nameUnits}; --hero-tracking: ${TRACKING}em; --hero-tracking-compact: ${TRACKING_COMPACT}em`}>
       <div class="hero__type">
         <h1 id="hero-title" class="hero__name" aria-label={name} data-type-mix data-type-seed={hero.typography.seed} data-type-mixed={String(mixed)} data-type-shuffle={String(hero.typography.shuffle)}>

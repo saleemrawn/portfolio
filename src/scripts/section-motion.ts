@@ -1,6 +1,9 @@
 // @env browser
 import { gsap } from 'gsap'
 
+/** Upward travel of the hero dots in pixels; matches --hero-pattern-drift in hero.css. */
+const HERO_PATTERN_DRIFT = 45
+
 export function initReveals(main: HTMLElement): void {
   for (const element of main.querySelectorAll<HTMLElement>('[data-scroll], [data-reveal]')) {
     if (element.closest('[data-project-scroll="true"]'))
@@ -101,6 +104,7 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
       xPercent: desktop ? 5 : 2,
       ease: 'none',
     }, 0)
+    .to(hero.querySelector('[data-hero-pattern]'), { y: -HERO_PATTERN_DRIFT, ease: 'none' }, 0)
 }
 
 function initAboutTimeline(main: HTMLElement): void {
