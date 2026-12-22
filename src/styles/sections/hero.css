@@ -185,15 +185,6 @@
   }
 }
 
-/* Desktop: the type block sits at the foot of the window, just above the scroll label. */
-@media (min-width:64rem) {
-
-  .hero__layout {
-    align-items: end;
-    padding-bottom: 2.5rem; /* 40px */
-  }
-}
-
 @media (max-width:63.99rem) {
 
   .hero__layout {
