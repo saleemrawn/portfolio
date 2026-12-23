@@ -2,6 +2,7 @@
 import type { ProjectRecord } from './types'
 import Icon from '@/components/ui/Icon.astro'
 import { text } from '@/data/site'
+import { projectStatus } from '@/utils/project-status'
 import { stripLeadingEmoji } from '@/utils/text'
 import ProjectArtwork from './ProjectArtwork.astro'
 import ProjectLinks from './ProjectLinks.astro'
@@ -16,7 +17,7 @@ interface Props {
 const { project, index, projects } = Astro.props
 const total = String(projects.length).padStart(2, '0')
 const number = String(index + 1).padStart(2, '0')
-const isLive = project.isActive !== false
+const status = projectStatus(project)
 const previous = projects[(index - 1 + projects.length) % projects.length]
 const following = projects[(index + 1) % projects.length]
 const { image } = project
@@ -35,7 +36,7 @@ const repo = project.github
     <span class="mono case-file__number">
       {text('common.case')} {number} <span aria-hidden="true">/</span> {total}
     </span>
-    <StatusStamp live={isLive} archiveClass="case-file__stamp-archive" />
+    {status && <StatusStamp live={status === 'live'} archiveClass="case-file__stamp-archive" />}
   </header>
 
   <h2

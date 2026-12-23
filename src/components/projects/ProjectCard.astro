@@ -3,6 +3,7 @@ import type { ProjectRecord } from './types'
 import Icon from '@/components/ui/Icon.astro'
 import TechStack from '@/components/ui/TechStack.astro'
 import { asset, site, text } from '@/data/site'
+import { projectStatus } from '@/utils/project-status'
 import ProjectArtwork from './ProjectArtwork.astro'
 import ProjectLinks from './ProjectLinks.astro'
 import StatusStamp from './StatusStamp.astro'
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const { project, index, total } = Astro.props
-const isLive = project.isActive !== false
+const status = projectStatus(project)
 const number = String(index + 1).padStart(2, '0')
 const { image } = project
 const mediaClass = image?.position === 'container'
@@ -46,7 +47,7 @@ const titleSize = Math.min(7.5, 85 / Math.max(project.name.length, 8))
     <span class="project__case mono">{text('common.case')} {number} / {String(total).padStart(2, '0')}</span>
     <span class="project__index" aria-hidden="true">{number}</span>
     <h3 id={`project-title-${index + 1}`} class="project__title" data-project-title>{project.name}</h3>
-    <StatusStamp live={isLive} archiveClass="project__stamp-archive" />
+    {status && <StatusStamp live={status === 'live'} archiveClass="project__stamp-archive" />}
   </header>
 
   <div class="project__spread">

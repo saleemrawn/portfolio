@@ -5,8 +5,12 @@ import Section from '@/components/Section.astro'
 import Arrow from '@/components/ui/Arrow.astro'
 import { cv } from '@/data/cv'
 import { site, text } from '@/data/site'
+import { projectStatus } from '@/utils/project-status'
 
-const projects = cv.projects
+const projects = cv.projects.map(project => ({
+...project,
+status: projectStatus(project),
+}))
 const indexLabel = text('projects.index')
 ---
 <Section id="projects" className="projects-section">
@@ -22,11 +26,13 @@ const indexLabel = text('projects.index')
             <a href={`#project-${index + 1}`}>
               <span class="project-index__num mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <span class="project-index__name">{project.name}</span>
-              <span class:list={['project-index__status mono', project.isActive === false && 'is-archived']}>
-                {project.isActive === false
-? text('common.archive')
-: text('common.live')}
-              </span>
+              {project.status && (
+                <span class:list={['project-index__status mono', project.status === 'archived' && 'is-archived']}>
+                  {text(project.status === 'archived'
+? 'common.archive'
+: 'common.live')}
+                </span>
+              )}
             </a>
           </li>
         ))
