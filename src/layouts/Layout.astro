@@ -22,13 +22,19 @@ import '../styles/story-motion.css'
 
 interface Props {
   title: string
+  /** Standalone page without section navigation; kept out of search results. */
+  isErrorPage?: boolean
 }
 
-const { title } = Astro.props
+const { title, isErrorPage = false } = Astro.props
+const hasLoader = site.loader.enabled && !isErrorPage
+const isIndexable = !site.seo.noIndex && !isErrorPage
 const { name, label, summary, email, location, theme, profiles } = cv.basics
 
 const canonical = new URL(import.meta.env.BASE_URL, Astro.site ?? site.url).href
-const pageTitle = site.seo.title || title
+const pageTitle = isErrorPage
+  ? title
+  : site.seo.title || title
 const description = site.seo.description || summary || `${name} - ${label}`
 const ogImage = new URL(asset(site.seo.image), Astro.site ?? site.url).href
 
@@ -79,11 +85,11 @@ const jsonLd = JSON.stringify({
     <meta name="author" content={name} />
     <meta name="theme-color" content="#f2eadb" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="canonical" href={canonical} />
+    {!isErrorPage && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={asset(site.favicon)} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset(site.appleTouchIcon)} />
     <link rel="manifest" href={asset('/manifest.webmanifest')} />
-    <meta name="robots" content={site.seo.noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="robots" content={isIndexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
     {site.seo.keywords.length > 0 && <meta name="keywords" content={site.seo.keywords.join(', ')} />}
 
     <meta property="og:type" content="profile" />
@@ -103,14 +109,14 @@ const jsonLd = JSON.stringify({
     <meta name="twitter:image:alt" content={site.seo.imageAlt} />
     {site.seo.twitterHandle && <meta name="twitter:creator" content={site.seo.twitterHandle} />}
 
-    <script is:inline type="application/ld+json" set:html={jsonLd} />
+    {!isErrorPage && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <script is:inline id="ui-copy" type="application/json" set:html={JSON.stringify(uiCopy).replace(/</g, '\\u003c')} />
 
     <script
       is:inline
       define:vars={{
         darkKey: DARK_STORAGE_KEY,
-        loaderEnabled: site.loader.enabled,
+        loaderEnabled: hasLoader,
         loaderMaxWait: site.loader.maxWait,
       }}
     >
@@ -166,20 +172,24 @@ const jsonLd = JSON.stringify({
   </head>
   <body>
     <a class="skip-link" href="#main">{text('site.skip')}</a>
-    {site.loader.enabled && <SiteLoader />}
+    {hasLoader && <SiteLoader />}
 
     <Stage />
-    <TopBar />
+    {!isErrorPage && <TopBar />}
 
     <main id="main" tabindex="-1">
-      {!allSections.some(item => item.id === 'top') && <h1 class="sr-only">{name} — {label}</h1>}
+      {!isErrorPage && !allSections.some(item => item.id === 'top') && <h1 class="sr-only">{name} — {label}</h1>}
       <slot />
     </main>
 
-    {site.features.blueprint && <BlueprintPanel />}
-    {site.features.posterStudio && <PosterStudio />}
-    {site.features.commandPalette && <IndexDialog />}
-    <Lightbox />
+    {!isErrorPage && (
+      <>
+        {site.features.blueprint && <BlueprintPanel />}
+        {site.features.posterStudio && <PosterStudio />}
+        {site.features.commandPalette && <IndexDialog />}
+        <Lightbox />
+      </>
+    )}
     {site.features.cursor && <Cursor />}
 
     <script>

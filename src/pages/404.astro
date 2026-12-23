@@ -1,0 +1,86 @@
+---
+import BrandLogo from '@/components/BrandLogo.astro'
+import { cv } from '@/data/cv'
+import { asset, text } from '@/data/site'
+import Layout from '@/layouts/Layout.astro'
+
+const { name } = cv.basics
+const home = asset('/')
+---
+<Layout title={`${text('notFound.title')} | ${name}`} isErrorPage>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="not-found__inner shell">
+      <a class="not-found__brand" href={home} aria-label={name}><BrandLogo /></a>
+      <div class="not-found__body">
+        <p class="not-found__code mono" aria-hidden="true">404</p>
+        <h1 id="not-found-title" class="not-found__title">{text('notFound.title')}</h1>
+        <p class="not-found__description">{text('notFound.description')}</p>
+        <a class="not-found__home mono" href={home}>{text('notFound.home')}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    --not-found-bg: var(--brand-yellow);
+    --not-found-ink: var(--brand-black);
+    --focus: var(--not-found-ink);
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--header-height)); /* no fixed header here, so fill its reserved space */
+    background: var(--not-found-bg);
+    color: var(--not-found-ink);
+  }
+
+  :global(:root.dark) .not-found {
+    --not-found-bg: var(--brand-black);
+    --not-found-ink: var(--brand-yellow);
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-block: 1.25rem 3rem;
+  }
+
+  .not-found__brand {
+    align-self: flex-start;
+    height: 2.5rem;
+  }
+
+  .not-found__body {
+    margin-block: auto;
+    padding-block: 2rem;
+  }
+
+  .not-found__title {
+    margin-block: 0.75rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: clamp(2.75rem, 10vw, 8rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .not-found__description {
+    font-size: var(--fs-lead);
+  }
+
+  .not-found__home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    margin-top: 2rem;
+    padding: 0.7rem 1.25rem;
+    border: 2px solid var(--not-found-ink);
+    background: var(--not-found-ink);
+    color: var(--not-found-bg);
+  }
+
+  .not-found__home:hover {
+    background: transparent;
+    color: var(--not-found-ink);
+  }
+</style>

@@ -1,0 +1,21 @@
+# Pages from the previous site
+/about /#about 301
+/about/ /#about 301
+/work /#projects 301
+/work/ /#projects 301
+/contact /#contact 301
+/contact/ /#contact 301
+/ai-football-management-app /#projects 301
+/ai-football-management-app/ /#projects 301
+/brand-portal /#projects 301
+/brand-portal/ /#projects 301
+/code-of-origins /#projects 301
+/code-of-origins/ /#projects 301
+/ios-14-app-widget /#projects 301
+/ios-14-app-widget/ /#projects 301
+/sparkle /#projects 301
+/sparkle/ /#projects 301
+/tavistock-and-portman /#projects 301
+/tavistock-and-portman/ /#projects 301
+/toybox /#projects 301
+/toybox/ /#projects 301

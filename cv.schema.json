@@ -1606,6 +1606,27 @@
             "Composition ready"
           ]
         },
+        "notFound.description": {
+          "type": "string",
+          "description": "Interface copy: notFound.description. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "This page doesn't exist or has moved."
+          ]
+        },
+        "notFound.home": {
+          "type": "string",
+          "description": "Interface copy: notFound.home. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Back to the homepage"
+          ]
+        },
+        "notFound.title": {
+          "type": "string",
+          "description": "Interface copy: notFound.title. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Page not found"
+          ]
+        },
         "poster.alt": {
           "type": "string",
           "description": "Interface copy: poster.alt. Keep any {placeholder} tokens intact.",

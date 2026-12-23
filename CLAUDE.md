@@ -47,7 +47,7 @@ Data flow:
 
 ## Page composition
 
-- There is one page: `src/pages/index.astro` maps section IDs (`top, about, experience, projects, education, skills, gallery, contact`) to `src/components/sections/*`, rendering them in `cv.sections` order with optional `SectionTransition` bridges and the hero marquee between them.
+- There is one content page (plus `src/pages/404.astro`, which uses `Layout` with `isErrorPage` to drop the section navigation and stay out of search results; `public/_redirects` maps the previous site's URLs): `src/pages/index.astro` maps section IDs (`top, about, experience, projects, education, skills, gallery, contact`) to `src/components/sections/*`, rendering them in `cv.sections` order with optional `SectionTransition` bridges and the hero marquee between them.
 - `src/layouts/Layout.astro` contains head/SEO/JSON-LD, global chrome (TopBar, SectionRail, IndexDialog, Lightbox, PosterStudio, loader), and an **inline pre-paint script** that restores palette (`data-theme` on `<html>`) and dark mode (`.dark` class) from localStorage and starts the loader with a fail-open timeout independent of bundled JS. It then boots `initMotion`, `initSiteLoader`, and `initScrollExperience`.
 - Browser behavior lives in `src/scripts/*.ts` as `init*` functions, each imported from the `<script>` of the component that owns it. No React/islands; add interactivity the same way.
 - `src/scripts/scroll-experience.ts` is the single scroll controller: it owns the active-section state (nav/rail links), hash navigation, and ScrollTrigger setup via `gsap.matchMedia`. Don't add competing observers for the active section. `section-motion.ts` holds per-chapter timelines.
