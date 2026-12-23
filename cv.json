@@ -359,7 +359,7 @@
       "description": "A social media microblog for short posts, threaded replies, likes and follows, with private accounts, blocking and live updates. Built with an Express REST API, socket.io and PostgreSQL, alongside a React frontend.",
       "isActive": true,
       "highlights": [],
-      "url": "https://example.com",
+      "url": "",
       "github": "https://github.com/saleemrawn/social-media",
       "skills": {
         "Express": "simple-icons:express",
@@ -384,7 +384,7 @@
       "description": "A one-to-one messaging app: an Express REST API with PostgreSQL that handles accounts, conversations and messages, and a React frontend.",
       "isActive": true,
       "highlights": [],
-      "url": "https://example.com",
+      "url": "",
       "github": "https://github.com/saleemrawn/messaging-app",
       "skills": {
         "Express": "simple-icons:express",
@@ -408,7 +408,7 @@
       "description": "A photo-tagging game where players race against the clock to find characters in a series of illustrations. Built with an Express REST API and PostgreSQL, which validates guesses and tracks game times server-side, alongside a React frontend.",
       "isActive": true,
       "highlights": [],
-      "url": "https://example.com",
+      "url": "",
       "github": "https://github.com/saleemrawn/wheres-wally",
       "skills": {
         "Express": "simple-icons:express",
