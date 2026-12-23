@@ -112,20 +112,7 @@
           "text": "Build for keyboard, touch and motion preferences"
         }
       ],
-      "highlights": [
-        {
-          "text": "Four fictional case studies to demonstrate the layout"
-        },
-        {
-          "text": "One JSON file controls this entire portfolio"
-        },
-        {
-          "text": "Open-source theme, ready to make your own"
-        },
-        {
-          "text": "Original vector demo artwork included"
-        }
-      ],
+      "highlights": [],
       "quote": {
         "text": "Make the useful beautiful, and the beautiful useful.",
         "values": [
@@ -428,28 +415,8 @@
       }
     }
   ],
-  "education": [
-    {
-      "institution": "Independent Learning",
-      "area": "Design systems & creative development",
-      "studyType": "Ongoing practice",
-      "startDate": "2023-01"
-    },
-    {
-      "institution": "Example School of Design",
-      "area": "Communication & digital design",
-      "studyType": "Fictional demo qualification",
-      "startDate": "2018-09",
-      "endDate": "2021-06"
-    }
-  ],
-  "certificates": [
-    {
-      "name": "Accessible Interface Design",
-      "date": "2025-06",
-      "issuer": "Example learning record"
-    }
-  ],
+  "education": [],
+  "certificates": [],
   "awards": [],
   "publications": [],
   "skills": [
@@ -730,29 +697,8 @@
   ],
   "references": [],
   "images": {
-    "intro": "A fictional field notebook of color, geometry and form. Original vector compositions, included with the theme.",
-    "list": [
-      {
-        "image": "/demo/study-01.svg",
-        "alt": "Abstract vermilion circle above a dark horizon",
-        "desc": "Study 01 / Horizon"
-      },
-      {
-        "image": "/demo/study-02.svg",
-        "alt": "Overlapping architectural arches in cream and blue",
-        "desc": "Study 02 / Aperture"
-      },
-      {
-        "image": "/demo/study-03.svg",
-        "alt": "A typographic grid in warm gray and acid yellow",
-        "desc": "Study 03 / Rhythm"
-      },
-      {
-        "image": "/demo/study-04.svg",
-        "alt": "Geometric stair forms on terracotta paper",
-        "desc": "Study 04 / Ascent"
-      }
-    ]
+    "intro": "",
+    "list": []
   },
   "ui": {
     "site.tagline": "Considered type. Honest structure. Made for the web.",
