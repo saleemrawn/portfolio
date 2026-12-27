@@ -395,7 +395,7 @@
       "description": "A photo-tagging game where players race against the clock to find characters in a series of illustrations. Built with an Express REST API and PostgreSQL, which validates guesses and tracks game times server-side, alongside a React frontend.",
       "isActive": true,
       "highlights": [],
-      "url": "",
+      "url": "https://wally.saleemrawn.com",
       "github": "https://github.com/saleemrawn/wheres-wally",
       "skills": {
         "Express": "simple-icons:express",
