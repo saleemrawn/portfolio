@@ -368,10 +368,10 @@
     },
     {
       "name": "messgr.",
-      "description": "A one-to-one messaging app: an Express REST API with PostgreSQL that handles accounts, conversations and messages, and a React frontend.",
+      "description": "A messaging app with one-to-one and group chats, photo messages and a demo account you can try without signing up. Built with an Express REST API and PostgreSQL, alongside a React frontend.",
       "isActive": true,
       "highlights": [],
-      "url": "",
+      "url": "https://messgr.saleemrawn.com",
       "github": "https://github.com/saleemrawn/messaging-app",
       "skills": {
         "Express": "simple-icons:express",
