@@ -346,7 +346,7 @@
       "description": "A social media microblog for short posts, threaded replies, likes and follows, with private accounts, blocking and live updates. Built with an Express REST API, socket.io and PostgreSQL, alongside a React frontend.",
       "isActive": true,
       "highlights": [],
-      "url": "",
+      "url": "https://odin.saleemrawn.com",
       "github": "https://github.com/saleemrawn/social-media",
       "skills": {
         "Express": "simple-icons:express",
